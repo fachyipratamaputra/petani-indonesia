@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,17 +9,13 @@ import { Router } from '@angular/router';
   templateUrl: './profil.page.html',
   styleUrls: ['./profil.page.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule],
+  imports: [IonicModule, CommonModule, FormsModule],
 })
 export class ProfilUsersPage implements OnInit {
-  // Default/fallback kalau localStorage kosong (belum login / data rusak)
   profile = {
     nama: '-',
     role: '-',
-    avatar: '',
-    totalLahan: 0,
-    totalTanaman: 0,
-    totalPanen: 0
+    avatar: ''
   };
 
   personalInfo: any[] = [];
@@ -27,37 +24,56 @@ export class ProfilUsersPage implements OnInit {
     { 
       icon: 'lock-closed-outline', 
       label: 'Ubah Password', 
-      color: '#ff9800',
+      color: 'linear-gradient(135deg, #bf360c, #ff6d00)',
       action: () => this.changePassword() 
     },
     { 
       icon: 'notifications-outline', 
       label: 'Notifikasi', 
       value: 'Aktif',
-      color: '#2196f3',
-      action: () => this.notificationSettings() 
+      color: 'linear-gradient(135deg, #0d47a1, #1e88e5)',
+      toggle: true,
+      isActive: true,
+      action: () => this.toggleNotification() 
     },
     { 
       icon: 'shield-checkmark-outline', 
       label: 'Keamanan', 
       value: 'Terlindungi',
-      color: '#4caf50',
+      color: 'linear-gradient(135deg, #1b5e20, #43a047)',
       action: () => this.securitySettings() 
     },
     { 
       icon: 'language-outline', 
       label: 'Bahasa', 
       value: 'Indonesia',
-      color: '#9c27b0',
+      color: 'linear-gradient(135deg, #4a148c, #7b1fa2)',
       action: () => this.languageSettings() 
+    },
+    { 
+      icon: 'moon-outline', 
+      label: 'Mode Gelap', 
+      color: 'linear-gradient(135deg, #37474f, #78909c)',
+      toggle: true,
+      isActive: false,
+      action: () => this.toggleDarkMode() 
     },
     { 
       icon: 'information-circle-outline', 
       label: 'Tentang Aplikasi', 
       value: 'v1.0.0',
-      color: '#607d8b',
+      color: 'linear-gradient(135deg, #455a64, #90a4ae)',
       action: () => this.aboutApp() 
     },
+  ];
+
+  iconColors = [
+    'linear-gradient(135deg, #2e7d32, #4caf50)',
+    'linear-gradient(135deg, #1565c0, #42a5f5)',
+    'linear-gradient(135deg, #6a1b9a, #ab47bc)',
+    'linear-gradient(135deg, #c62828, #ef5350)',
+    'linear-gradient(135deg, #e65100, #ff9800)',
+    'linear-gradient(135deg, #00695c, #26a69a)',
   ];
 
   constructor(private router: Router) {}
@@ -66,14 +82,20 @@ export class ProfilUsersPage implements OnInit {
     this.loadUserData();
   }
 
-  // ============================================
-  // 🔥 AMBIL DATA USER YANG SEDANG LOGIN
-  // ============================================
+  get avatarUrl(): string {
+    if (this.profile.avatar) return this.profile.avatar;
+    const nama = encodeURIComponent(this.profile.nama || 'User');
+    return `https://ui-avatars.com/api/?name=${nama}&background=2e7d32&color=fff&size=200&bold=true`;
+  }
+
+  getIconColor(index: number): string {
+    return this.iconColors[index % this.iconColors.length];
+  }
+
   loadUserData() {
     const userData = localStorage.getItem('user');
-
     if (!userData) {
-      console.warn('Tidak ada data user di localStorage, mungkin belum login.');
+      console.warn('Tidak ada data user di localStorage');
       return;
     }
 
@@ -85,7 +107,6 @@ export class ProfilUsersPage implements OnInit {
       return;
     }
 
-    // Update kartu profil atas
     this.profile = {
       ...this.profile,
       nama: user.nama || '-',
@@ -93,22 +114,14 @@ export class ProfilUsersPage implements OnInit {
       avatar: user.foto || ''
     };
 
-    // Update daftar info personal — field ini menyesuaikan kolom
-    // tabel users: username, nama, email, no_telepon/no_telp, alamat
     this.personalInfo = [
       { icon: 'person-outline', label: 'Nama Lengkap', value: user.nama || '-' },
       { icon: 'at-outline', label: 'Username', value: user.username || '-' },
       { icon: 'mail-outline', label: 'Email', value: user.email || '-' },
       { icon: 'call-outline', label: 'No. Telepon', value: user.no_telepon || user.no_telp || '-' },
       { icon: 'location-outline', label: 'Alamat', value: user.alamat || '-' },
+      { icon: 'calendar-outline', label: 'Bergabung Sejak', value: user.created_at ? new Date(user.created_at).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '-' },
     ];
-  }
-
-  // 🔥 Avatar fallback yang aman dari karakter spasi/spesial di nama
-  get avatarUrl(): string {
-    if (this.profile.avatar) return this.profile.avatar;
-    const nama = encodeURIComponent(this.profile.nama || 'User');
-    return `https://ui-avatars.com/api/?name=${nama}&background=2e7d32&color=fff&size=200&bold=true`;
   }
 
   formatRole(role: string): string {
@@ -117,7 +130,7 @@ export class ProfilUsersPage implements OnInit {
       admin: 'Administrator',
       petani: 'Petani',
       pekerja: 'Pekerja',
-      user: 'Pengguna'
+      user: 'Pemilik Lahan'
     };
     return roleMap[role] || role;
   }
@@ -128,47 +141,43 @@ export class ProfilUsersPage implements OnInit {
 
   editProfile() {
     console.log('Edit profile clicked');
-    // Navigasi ke halaman edit profil
   }
 
   changeAvatar() {
     console.log('Change avatar clicked');
-    // Buka dialog upload foto
+  }
+
+  editField(info: any) {
+    console.log('Edit field:', info.label);
   }
 
   changePassword() {
     console.log('Change password clicked');
-    // Navigasi ke halaman ganti password
   }
 
-  notificationSettings() {
-    console.log('Notification settings clicked');
-    // Navigasi ke halaman pengaturan notifikasi
+  toggleNotification() {
+    console.log('Toggle notification');
   }
 
   securitySettings() {
     console.log('Security settings clicked');
-    // Navigasi ke halaman keamanan
   }
 
   languageSettings() {
     console.log('Language settings clicked');
-    // Buka dialog pilihan bahasa
+  }
+
+  toggleDarkMode() {
+    console.log('Toggle dark mode');
   }
 
   aboutApp() {
     console.log('About app clicked');
-    // Tampilkan dialog tentang aplikasi
   }
 
-  // ============================================
-  // 🔥 LOGOUT — HAPUS SEMUA DATA SESI
-  // ============================================
   logout() {
-    console.log('Logout');
     localStorage.removeItem('token');
-    localStorage.removeItem('user');   // 🔥 FIX: sebelumnya ini gak dihapus,
-                                        // jadi data user lama bisa nyangkut
+    localStorage.removeItem('user');
     this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

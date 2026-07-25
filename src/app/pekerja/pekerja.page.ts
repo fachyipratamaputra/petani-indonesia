@@ -49,7 +49,7 @@ export class PekerjaPage implements OnInit {
     alamat: '',
     aktif: true
   };
-  editingId: number | null = null; // 🔥 pakai ID dari backend, bukan index array
+  editingId: number | null = null;
 
   constructor(private router: Router, private apiService: ApiService) {}
 
@@ -64,10 +64,17 @@ export class PekerjaPage implements OnInit {
     this.isLoading = true;
     this.apiService.getPekerja().subscribe({
       next: (res: any) => {
-        // Sesuaikan kalau struktur response backend kamu beda,
-        // misal { data: [...] } atau langsung array [...]
         const data = res?.data ?? res ?? [];
-        this.pekerja = data.map((p: any) => ({ ...p, showPassword: false }));
+        // 🔥 FIX: backend menyimpan kolom `status` berisi teks 'aktif' / 'tidak aktif'
+        // (bukan boolean `aktif`). Frontend butuh boolean `aktif` untuk filter & badge,
+        // jadi wajib di-mapping di sini. Kalau tidak, semua akan selalu tampak "Tidak Aktif"
+        // karena item.aktif selalu undefined (field-nya memang tidak ada dari backend).
+        this.pekerja = data.map((p: any) => ({
+          ...p,
+          aktif: p.status === 'aktif',
+          telepon: p.no_telepon ?? p.telepon ?? '',
+          showPassword: false
+        }));
         this.filterData();
         this.hitungStatistik();
         this.calculatePagination();
@@ -170,8 +177,8 @@ export class PekerjaPage implements OnInit {
   // ============================================
   editPekerja(item: any) {
     this.isEditing = true;
-    this.editingId = item.id; // 🔥 simpan ID asli dari backend
-    this.formData = { ...item };
+    this.editingId = item.id;
+    this.formData = { ...item }; // item.aktif sudah boolean (hasil mapping di loadPekerja)
     this.isModalOpen = true;
   }
 
@@ -187,7 +194,6 @@ export class PekerjaPage implements OnInit {
   // 🔥 SIMPAN PEKERJA (TAMBAH / UPDATE) — VIA API
   // ============================================
   simpanPekerja() {
-    // Validasi
     if (!this.formData.nama || !this.formData.posisi || !this.formData.email || !this.formData.password) {
       alert('⚠️ Harap isi semua field yang wajib (*)!');
       return;
@@ -198,7 +204,6 @@ export class PekerjaPage implements OnInit {
       return;
     }
 
-    // Cek duplikat email (kecuali email milik data yang sedang diedit)
     const emailExists = this.pekerja.some(
       p => p.email === this.formData.email && p.id !== this.editingId
     );
@@ -208,17 +213,22 @@ export class PekerjaPage implements OnInit {
     }
 
     this.isSaving = true;
+
+    // 🔥 FIX: convert balik boolean `aktif` -> string `status` ('aktif'/'tidak aktif')
+    // sebelum dikirim ke backend, karena kolom di database namanya `status`, bukan `aktif`.
     const payload = { ...this.formData };
     delete payload.showPassword;
+    delete payload.aktif;
+    payload.status = this.formData.aktif ? 'aktif' : 'tidak aktif';
+    payload.no_telepon = this.formData.telepon;
 
     if (this.isEditing && this.editingId !== null) {
-      // 🔥 UPDATE PEKERJA VIA API
       this.apiService.updatePekerja(this.editingId, payload).subscribe({
         next: () => {
           alert(`✅ ${this.formData.nama} berhasil diupdate!`);
           this.isSaving = false;
           this.closeModal();
-          this.loadPekerja(); // refresh data dari server
+          this.loadPekerja();
         },
         error: (err) => {
           console.error('❌ Gagal update pekerja:', err);
@@ -227,13 +237,12 @@ export class PekerjaPage implements OnInit {
         }
       });
     } else {
-      // 🔥 TAMBAH PEKERJA BARU VIA API
       this.apiService.createPekerja(payload).subscribe({
         next: () => {
           alert(`✅ ${this.formData.nama} berhasil ditambahkan!`);
           this.isSaving = false;
           this.closeModal();
-          this.loadPekerja(); // refresh data dari server
+          this.loadPekerja();
         },
         error: (err) => {
           console.error('❌ Gagal menambah pekerja:', err);
@@ -253,7 +262,7 @@ export class PekerjaPage implements OnInit {
     this.apiService.deletePekerja(item.id).subscribe({
       next: () => {
         alert(`✅ ${item.nama} berhasil dihapus!`);
-        this.loadPekerja(); // refresh data dari server
+        this.loadPekerja();
       },
       error: (err) => {
         console.error('❌ Gagal menghapus pekerja:', err);

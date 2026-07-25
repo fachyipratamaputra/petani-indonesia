@@ -69,11 +69,11 @@
           <label class="filter-label">Bank</label>
           <ion-select [(ngModel)]="selectedBank" interface="action-sheet" (ionChange)="onFilterChange()">
             <ion-select-option value="semua">Semua Bank</ion-select-option>
-            <ion-select-option value="bca">BCA</ion-select-option>
-            <ion-select-option value="mandiri">Mandiri</ion-select-option>
-            <ion-select-option value="bni">BNI</ion-select-option>
-            <ion-select-option value="bri">BRI</ion-select-option>
-            <ion-select-option value="lainnya">Lainnya</ion-select-option>
+            <ion-select-option value="BCA">BCA</ion-select-option>
+            <ion-select-option value="Mandiri">Mandiri</ion-select-option>
+            <ion-select-option value="BNI">BNI</ion-select-option>
+            <ion-select-option value="BRI">BRI</ion-select-option>
+            <ion-select-option value="Lainnya">Lainnya</ion-select-option>
           </ion-select>
         </div>
       </div>
@@ -101,9 +101,11 @@
               <th class="col-no">No</th>
               <th class="col-nama">Nama Karyawan</th>
               <th class="col-posisi">Posisi</th>
+              <th class="col-bank-nama">Bank</th>
               <th class="col-bank">No. Rekening</th>
               <th class="col-gaji">Gaji</th>
               <th class="col-status">Status</th>
+              <th class="col-bukti">Bukti TF</th>
               <th class="col-aksi">Aksi</th>
             </tr>
           </thead>
@@ -123,37 +125,94 @@
               <td class="col-posisi">
                 <span class="posisi-badge">{{ item.posisi }}</span>
               </td>
+              <td class="col-bank-nama">
+                <span class="bank-name">{{ item.bank || '-' }}</span>
+              </td>
               <td class="col-bank">
-                <div class="bank-info">
-                  <span class="bank-name">{{ item.bank }}</span>
-                  <span class="bank-number">{{ item.noRekening }}</span>
-                </div>
+                <span class="bank-number">{{ item.no_rekening || '-' }}</span>
               </td>
               <td class="col-gaji">
-                <span class="gaji-nominal">{{ item.gaji | currency:'Rp ':'symbol':'1.0-0' }}</span>
+                <span class="gaji-nominal">Rp {{ item.gaji | number }}</span>
               </td>
+
               <td class="col-status">
-                <span class="status-badge" [class]="item.status">
+                <span
+                  *ngIf="item.status === 'belum' && item.bank && item.no_rekening && item.gaji"
+                  class="kirim-link"
+                  (click)="kirimGaji(item)"
+                >
+                  <ion-icon name="send-outline"></ion-icon>
+                  Kirim
+                </span>
+
+                <span
+                  *ngIf="item.status === 'belum' && (!item.bank || !item.no_rekening || !item.gaji)"
+                  class="status-badge belum"
+                  title="Lengkapi data rekening & gaji dulu sebelum bisa dikirim"
+                >
+                  <ion-icon name="alert-circle-outline"></ion-icon>
+                  Lengkapi Data
+                </span>
+
+                <span
+                  *ngIf="item.status !== 'belum'"
+                  class="status-badge"
+                  [class]="item.status"
+                >
                   <ion-icon [name]="getStatusIcon(item.status)"></ion-icon>
                   {{ item.status | titlecase }}
                 </span>
               </td>
+
+              <td class="col-bukti">
+                <div *ngIf="item.bukti_tf; else noBukti" class="bukti-cell" (click)="viewBukti(item.bukti_tf)">
+                  <img [src]="apiBaseUrl + item.bukti_tf" alt="Bukti TF" class="bukti-thumbnail" />
+                  <div class="bukti-overlay-small">
+                    <ion-icon name="expand-outline"></ion-icon>
+                  </div>
+                </div>
+                <ng-template #noBukti>
+                  <span class="no-bukti">-</span>
+                </ng-template>
+              </td>
+
               <td class="col-aksi">
-                <ion-button 
-                  *ngIf="item.status === 'belum' || item.status === 'proses'"
-                  fill="solid" 
-                  size="small" 
-                  class="bayar-btn"
-                  (click)="kirimGaji(item)"
-                  [disabled]="item.status === 'proses'"
-                >
-                  <ion-icon name="send-outline" slot="start"></ion-icon>
-                  {{ item.status === 'proses' ? 'Proses...' : 'Kirim' }}
-                </ion-button>
-                <span *ngIf="item.status === 'berhasil'" class="berhasil-text">
-                  <ion-icon name="checkmark-circle"></ion-icon>
-                  Berhasil
-                </span>
+                <div class="action-group">
+                  <ion-button
+                    fill="clear"
+                    size="small"
+                    color="primary"
+                    (click)="openEditModal(item)"
+                    title="Edit data rekening & gaji"
+                  >
+                    <ion-icon name="create-outline"></ion-icon>
+                  </ion-button>
+                  <ion-button
+                    fill="clear"
+                    size="small"
+                    color="danger"
+                    (click)="hapusPembayaran(item)"
+                    title="Hapus data pembayaran"
+                  >
+                    <ion-icon name="trash-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-button
+                    *ngIf="item.status === 'proses' && !item.bukti_tf"
+                    fill="clear"
+                    size="small"
+                    color="success"
+                    (click)="uploadBukti(item)"
+                    title="Upload bukti transfer"
+                  >
+                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                  </ion-button>
+
+                  <span *ngIf="item.status === 'berhasil'" class="berhasil-text">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    Berhasil
+                  </span>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -176,7 +235,7 @@
           <ion-button fill="clear" size="small" (click)="prevPage()" [disabled]="currentPage === 1">
             <ion-icon name="chevron-back-outline"></ion-icon>
           </ion-button>
-          <span class="page-info">{{ currentPage }} - {{ totalPages }} of {{ totalPages }}</span>
+          <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
           <ion-button fill="clear" size="small" (click)="nextPage()" [disabled]="currentPage === totalPages">
             <ion-icon name="chevron-forward-outline"></ion-icon>
           </ion-button>
@@ -238,16 +297,128 @@
       <div class="total-gaji-card">
         <div class="total-gaji-info">
           <span class="total-gaji-label">Total Gaji Bulan Ini</span>
-          <span class="total-gaji-value">{{ totalGaji }}</span>
+          <span class="total-gaji-value">Rp {{ totalGajiBersih | number }}</span>
         </div>
         <div class="total-gaji-detail">
           <span>{{ totalBelum }} karyawan belum dibayar</span>
         </div>
       </div>
-      <ion-button class="kirim-semua-btn" expand="block" (click)="kirimSemuaGaji()" [disabled]="totalBelum === 0">
-        <ion-icon name="send-outline" slot="start"></ion-icon>
-        Kirim Semua Gaji ({{ totalBelum }} karyawan)
+      <ion-button class="kirim-semua-btn" expand="block" (click)="kirimSemuaGaji()" [disabled]="totalBelum === 0 || isLoadingKirimSemua">
+        <ion-spinner *ngIf="isLoadingKirimSemua" name="crescent"></ion-spinner>
+        <span *ngIf="!isLoadingKirimSemua">
+          <ion-icon name="send-outline" slot="start"></ion-icon>
+          Kirim Semua Gaji ({{ totalBelum }} karyawan)
+        </span>
       </ion-button>
     </div>
   </div>
 </ion-content>
+
+<!-- ========================================== -->
+<!-- 🔥 MODAL EDIT DATA REKENING & GAJI          -->
+<!-- ========================================== -->
+<ion-modal [isOpen]="isEditModalOpen" (didDismiss)="closeEditModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Edit Rekening & Gaji</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeEditModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="modal-content">
+      <div class="modal-body" style="padding: 16px;">
+
+        <div class="form-group">
+          <label class="form-label">Nama Karyawan</label>
+          <ion-input [value]="editForm.nama" [disabled]="true" class="form-input"></ion-input>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bank <span class="required">*</span></label>
+          <ion-select [(ngModel)]="editForm.bank" interface="action-sheet" placeholder="Pilih bank" class="form-select">
+            <ion-select-option value="BCA">BCA</ion-select-option>
+            <ion-select-option value="Mandiri">Mandiri</ion-select-option>
+            <ion-select-option value="BNI">BNI</ion-select-option>
+            <ion-select-option value="BRI">BRI</ion-select-option>
+            <ion-select-option value="Lainnya">Lainnya</ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">No. Rekening <span class="required">*</span></label>
+          <ion-input
+            type="text"
+            placeholder="Masukkan no. rekening"
+            [(ngModel)]="editForm.no_rekening"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Gaji <span class="required">*</span></label>
+          <ion-input
+            type="number"
+            placeholder="Masukkan nominal gaji"
+            [(ngModel)]="editForm.gaji"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bukti Transfer</label>
+          <div class="upload-area" (click)="triggerBuktiInput()">
+            <div *ngIf="!editForm.buktiPreview" class="upload-placeholder">
+              <ion-icon name="cloud-upload-outline"></ion-icon>
+              <p>Klik untuk upload bukti transfer</p>
+              <span>PNG, JPG, GIF max 5MB</span>
+            </div>
+            <div *ngIf="editForm.buktiPreview" class="upload-preview">
+              <img [src]="editForm.buktiPreview" alt="Bukti Transfer" />
+              <ion-button fill="clear" class="remove-image" (click)="removeBukti($event)">
+                <ion-icon name="close-circle"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+          <input 
+            type="file" 
+            #buktiInput 
+            (change)="onBuktiSelected($event)" 
+            accept="image/*"
+            style="display: none"
+          >
+        </div>
+
+        <div class="modal-actions" style="display:flex; gap:8px; margin-top:16px;">
+          <ion-button fill="outline" (click)="closeEditModal()" style="flex:1;">
+            Batal
+          </ion-button>
+          <ion-button (click)="simpanEditRekening()" [disabled]="isSavingEdit" style="flex:1;">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{ isSavingEdit ? 'Menyimpan...' : 'Simpan' }}
+          </ion-button>
+        </div>
+
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- ========================================== -->
+<!-- 🔥 MODAL LIGHTBOX BUKTI TRANSFER           -->
+<!-- ========================================== -->
+<ion-modal [isOpen]="isBuktiModalOpen" (didDismiss)="closeBuktiModal()">
+  <ng-template>
+    <ion-content class="lightbox-content" (click)="closeBuktiModal()">
+      <div class="lightbox-container">
+        <img [src]="previewBuktiUrl" alt="Bukti Transfer" />
+        <ion-button class="lightbox-close" fill="clear" (click)="closeBuktiModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

@@ -16,21 +16,21 @@
       <div class="profile-row">
         <div class="profile-item">
           <span class="profile-label">Nama</span>
-          <span class="profile-value">{{ user.nama || 'Pekerja' }}</span>
+          <span class="profile-value">{{ user.nama || '-' }}</span>
         </div>
         <div class="profile-item">
           <span class="profile-label">ID Pekerja</span>
-          <span class="profile-value">{{ user.id || 'PK-001' }}</span>
+          <span class="profile-value">{{ user.pekerjaId || '-' }}</span>
         </div>
       </div>
       <div class="profile-row">
         <div class="profile-item">
           <span class="profile-label">Posisi</span>
-          <span class="profile-value">{{ user.posisi || 'Pemilik Lahan' }}</span>
+          <span class="profile-value">{{ user.posisi || '-' }}</span>
         </div>
         <div class="profile-item">
           <span class="profile-label">Lahan</span>
-          <span class="profile-value">{{ user.lahan || 'Lahan A' }}</span>
+          <span class="profile-value">{{ user.lahan || '-' }}</span>
         </div>
       </div>
       <div class="profile-row">
@@ -139,10 +139,10 @@
             <tr *ngFor="let item of dataKehadiran; let i = index">
               <td>{{ i + 1 }}</td>
               <td>
-                <span class="lahan-name">{{ item.lahan || 'Lahan A' }}</span>
-                <span class="tanaman-name">{{ item.tanaman || 'Padi' }}</span>
+                <span class="lahan-name">{{ item.lahan || '-' }}</span>
+                <span class="tanaman-name">{{ item.tanaman || '-' }}</span>
               </td>
-              <td>{{ item.kegiatan || 'Bekerja' }}</td>
+              <td>{{ item.kegiatan || '-' }}</td>
               <td>{{ item.tanggal }}</td>
               <td>
                 <span class="status-badge" [class.hadir]="item.status === 'hadir'" 

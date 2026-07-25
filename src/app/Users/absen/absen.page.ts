@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, ViewWillEnter } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,14 +12,11 @@ import { ApiService } from '../../services/api';
   standalone: true,
   imports: [IonicModule, CommonModule, FormsModule],
 })
-export class AbsensiUsersPage implements OnInit {
+export class AbsensiUsersPage implements OnInit, ViewWillEnter {
   // ===== USER =====
-  user: any = {
-    nama: 'Fachyi Pratama Putra',
-    id: 'PK-001',
-    posisi: 'Pemilik Lahan',
-    lahan: 'Lahan A'
-  };
+  // 🔥 FIX: hapus data dummy default — biarkan kosong sampai
+  // data ASLI dari localStorage/backend masuk
+  user: any = {};
 
   // ===== STATISTIK =====
   totalLahan: number = 0;
@@ -49,13 +46,29 @@ export class AbsensiUsersPage implements OnInit {
   ) {}
 
   ngOnInit() {
-    // Ambil data user
+    this.loadUserFromStorage();
+    this.loadData();
+  }
+
+  // ============================================
+  // 🔥 FIX: Ionic gak selalu menghancurkan halaman lama saat pindah
+  // halaman (page disimpan tetap hidup di memori demi transisi mulus).
+  // Kalau user logout lalu login pakai akun LAIN tanpa halaman ini
+  // benar-benar dibuat ulang, this.user bisa nyangkut dari akun
+  // sebelumnya. ionViewWillEnter selalu jalan tiap kali halaman ini
+  // tampil lagi ke layar, jadi kita refresh data user & kehadiran
+  // di sini juga, bukan cuma sekali di ngOnInit.
+  // ============================================
+  ionViewWillEnter() {
+    this.loadUserFromStorage();
+    this.loadData();
+  }
+
+  loadUserFromStorage() {
     const userData = localStorage.getItem('user');
     if (userData) {
       this.user = { ...this.user, ...JSON.parse(userData) };
     }
-
-    this.loadData();
   }
 
   // ============================================
@@ -63,7 +76,17 @@ export class AbsensiUsersPage implements OnInit {
   // ============================================
   loadData() {
     this.isLoading = true;
-    const pekerjaId = this.user?.id || 1;
+
+    // 🔥 FIX: pakai pekerjaId (dari tabel pekerja), BUKAN user.id (dari tabel users)
+    const pekerjaId = this.user?.pekerjaId;
+
+    if (!pekerjaId) {
+      console.error('pekerjaId tidak ditemukan. Silakan logout dan login ulang.');
+      this.isLoading = false;
+      this.dataAsli = [];
+      this.applyFilter();
+      return;
+    }
 
     this.apiService.getKehadiranByPekerja(pekerjaId).subscribe({
       next: (res: any) => {
@@ -71,11 +94,9 @@ export class AbsensiUsersPage implements OnInit {
           const data = res?.data ?? res ?? [];
           this.processData(data);
         } catch (procErr) {
-          // 🔥 FIX: kalau processData gagal (misal format data gak sesuai),
-          // tangkap di sini supaya isLoading tetap dimatikan dan spinner
-          // tidak muter selamanya.
           console.error('Gagal memproses data kehadiran:', procErr);
-          this.setDummyData();
+          this.dataAsli = [];
+          this.applyFilter();
         } finally {
           this.isLoading = false;
         }
@@ -83,7 +104,8 @@ export class AbsensiUsersPage implements OnInit {
       error: (err: any) => {
         console.error('Gagal memuat data:', err);
         this.isLoading = false;
-        this.setDummyData();
+        this.dataAsli = [];
+        this.applyFilter();
       }
     });
   }
@@ -110,9 +132,9 @@ export class AbsensiUsersPage implements OnInit {
     // Mapping data ke format tabel
     this.dataAsli = arr.map((item: any) => ({
       id: item.id || Math.random(),
-      lahan: item.lahan || 'Lahan A',
-      tanaman: item.tanaman || 'Padi',
-      kegiatan: item.kegiatan || 'Bekerja',
+      lahan: item.lahan || '-',
+      tanaman: item.tanaman || '-',
+      kegiatan: item.kegiatan || '-',
       tanggal: this.formatTanggal(item.tanggal),
       status: item.status || 'belum',
       rawDate: item.tanggal
@@ -232,6 +254,14 @@ export class AbsensiUsersPage implements OnInit {
   // ABSEN
   // ============================================
   absen(status: string) {
+    // 🔥 FIX: pakai pekerjaId yang benar
+    const pekerjaId = this.user?.pekerjaId;
+
+    if (!pekerjaId) {
+      alert('⚠️ Data pekerja tidak ditemukan. Silakan logout dan login ulang.');
+      return;
+    }
+
     const today = new Date().toISOString().split('T')[0];
     const now = new Date();
     const waktu = now.toTimeString().slice(0, 5);
@@ -239,18 +269,18 @@ export class AbsensiUsersPage implements OnInit {
     // Cek apakah sudah absen hari ini
     const sudahAbsen = this.dataAsli.some((d: any) => d.rawDate === today);
     if (sudahAbsen) {
-      console.log('Anda sudah absen hari ini');
+      alert('Anda sudah absen hari ini');
       return;
     }
 
     const data = {
-      pekerja_id: this.user?.id || 1,
+      pekerja_id: pekerjaId,
       tanggal: today,
       status: status,
       waktu: waktu,
-      lahan: this.user?.lahan || 'Lahan A',
-      tanaman: 'Padi',
-      kegiatan: 'Bekerja'
+      lahan: this.user?.lahan || null,
+      tanaman: this.user?.tanaman || null,
+      kegiatan: this.user?.kegiatan || null
     };
 
     this.apiService.absen(data).subscribe({
@@ -259,18 +289,13 @@ export class AbsensiUsersPage implements OnInit {
         this.loadData();
       },
       error: (err: any) => {
+        // 🔥 FIX: sebelumnya di sini ada fallback yang push data dummy
+        // ke tampilan meskipun absen GAGAL di backend — itu bikin
+        // seolah-olah berhasil padahal datanya gak pernah kesimpen.
+        // Sekarang tampilkan error yang sebenarnya ke user.
         console.error('Gagal absen:', err);
-        // Untuk testing, tambahkan data dummy
-        this.dataAsli.push({
-          id: Math.random(),
-          lahan: data.lahan,
-          tanaman: data.tanaman,
-          kegiatan: data.kegiatan,
-          tanggal: this.formatTanggal(today),
-          status: status,
-          rawDate: today
-        });
-        this.applyFilter();
+        const pesan = err?.error?.message || 'Gagal menyimpan absen. Coba lagi.';
+        alert('⚠️ ' + pesan);
       }
     });
   }
@@ -299,32 +324,6 @@ export class AbsensiUsersPage implements OnInit {
       'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
     ];
     return `${date.getDate()} ${bulan[date.getMonth()]} ${date.getFullYear()}`;
-  }
-
-  // ============================================
-  // DATA DUMMY
-  // ============================================
-  setDummyData() {
-    const dummyData = [];
-    const statuses = ['hadir', 'hadir', 'hadir', 'izin', 'hadir', 'tidak', 'hadir', 'sakit', 'hadir', 'hadir'];
-    const lahanList = ['Lahan A', 'Lahan B', 'Lahan A', 'Lahan C', 'Lahan A', 'Lahan B', 'Lahan A', 'Lahan C', 'Lahan A', 'Lahan B'];
-    const tanamanList = ['Padi', 'Jagung', 'Padi', 'Kedelai', 'Padi', 'Jagung', 'Padi', 'Kedelai', 'Padi', 'Jagung'];
-
-    for (let i = 0; i < 20; i++) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      dummyData.push({
-        id: i + 1,
-        lahan: lahanList[i % lahanList.length],
-        tanaman: tanamanList[i % tanamanList.length],
-        kegiatan: 'Bekerja',
-        tanggal: date.toISOString().split('T')[0],
-        status: statuses[i % statuses.length],
-        rawDate: date.toISOString().split('T')[0]
-      });
-    }
-
-    this.processData(dummyData);
   }
 
   // ============================================

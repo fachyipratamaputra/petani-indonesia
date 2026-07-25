@@ -1,0 +1,391 @@
+// ============================================
+// KATEGORI CONTENT
+// ============================================
+.kategori-content {
+  --background: #f5f9f0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+// ============================================
+// HEADER
+// ============================================
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-btn {
+  --color: #2e7d32;
+  --padding-start: 0;
+  --padding-end: 0;
+  height: 40px;
+  width: 40px;
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.tambah-btn {
+  --background: linear-gradient(135deg, #2e7d32, #4caf50);
+  --background-activated: linear-gradient(135deg, #1b5e20, #388e3c);
+  --border-radius: 10px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  --box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+
+  ion-icon {
+    font-size: 18px;
+  }
+}
+
+// ============================================
+// STATS
+// ============================================
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 22px;
+    color: #ffffff;
+  }
+
+  &.blue { background: linear-gradient(135deg, #0277bd, #42a5f5); }
+  &.green { background: linear-gradient(135deg, #2e7d32, #4caf50); }
+}
+
+.stat-info h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.stat-info p {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+// ============================================
+// KATEGORI GRID
+// ============================================
+.kategori-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kategori-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.kategori-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e8f5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.kategori-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.kategori-nama {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 2px 0;
+}
+
+.kategori-id {
+  font-size: 11px;
+  color: #999;
+  margin: 0;
+}
+
+.kategori-date {
+  font-size: 11px;
+  color: #bbb;
+  display: block;
+  margin-top: 2px;
+}
+
+.kategori-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  --color: #0277bd;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  margin: 0;
+
+  ion-icon {
+    font-size: 18px;
+  }
+
+  &:hover {
+    --color: #01579b;
+  }
+}
+
+.hapus-btn {
+  --color: #c62828;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  margin: 0;
+
+  ion-icon {
+    font-size: 18px;
+  }
+
+  &:hover {
+    --color: #b71c1c;
+  }
+}
+
+// ============================================
+// EMPTY & LOADING
+// ============================================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 64px;
+    color: #c8e6c9;
+  }
+
+  h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 12px 0 4px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #888;
+    margin: 0;
+  }
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #ffffff;
+  border-radius: 14px;
+
+  p {
+    font-size: 14px;
+    color: #888;
+    margin-top: 12px;
+  }
+}
+
+// ============================================
+// MODAL
+// ============================================
+.modal-content {
+  --background: #f5f9f0;
+}
+
+.modal-body {
+  padding: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+
+  .required {
+    color: #f44336;
+  }
+}
+
+.form-hint {
+  display: block;
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.form-input {
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 14px;
+  --background: #ffffff;
+
+  &:focus {
+    border-color: #2e7d32;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cancel-modal-btn {
+  --border-color: #ddd;
+  --color: #666;
+  --border-radius: 10px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  flex: 1;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.submit-modal-btn {
+  --background: linear-gradient(135deg, #2e7d32, #4caf50);
+  --background-activated: linear-gradient(135deg, #1b5e20, #388e3c);
+  --border-radius: 10px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  flex: 2;
+  text-transform: none;
+  font-weight: 600;
+  --box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+
+  &:disabled {
+    --background: #a5d6a7;
+    --box-shadow: none;
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (max-width: 480px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-right {
+    width: 100%;
+  }
+
+  .tambah-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .kategori-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+}

@@ -66,13 +66,39 @@ export const routes: Routes = [
     canActivate: [AuthGuard]
   },
 
-
   // ==========================================
   // 🔥 USERS NOTIFIKASI
   // ==========================================
   { 
     path: 'user-notifikasi', 
     loadComponent: () => import('./Users/notifikasi/notifikasi.page').then(m => m.NotifikasiUsersPage),
+    canActivate: [AuthGuard]
+  },
+
+  // ==========================================
+  // 🔥 USERS KONSUMEN
+  // ==========================================
+  { 
+    path: 'user-konsumen', 
+    loadComponent: () => import('./Users/konsumen/konsumen.page').then(m => m.KonsumenUsersPage),
+    canActivate: [AuthGuard]
+  },
+
+  // ==========================================
+  // 🔥 ADMIN KONSUMEN (LAPORAN)
+  // ==========================================
+  { 
+    path: 'laporan', 
+    loadComponent: () => import('./laporan/laporan.page').then(m => m.LaporanPage),
+    canActivate: [AuthGuard]
+  },
+
+  // ==========================================
+  // 🔥 ADMIN KATEGORI
+  // ==========================================
+  { 
+    path: 'kategori', 
+    loadComponent: () => import('./kategori/kategori.page').then(m => m.KategoriPage),
     canActivate: [AuthGuard]
   },
 

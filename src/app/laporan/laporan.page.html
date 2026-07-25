@@ -1,0 +1,191 @@
+<ion-content class="admin-konsumen-content">
+  <div class="container">
+    
+    <!-- ===== HEADER ===== -->
+    <div class="page-header">
+      <div class="header-left">
+        <ion-button fill="clear" class="back-btn" (click)="goBack()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <div>
+          <h1 class="page-title">📊 Laporan Konsumen</h1>
+          <p class="page-subtitle">Pantau semua pembelian hasil panen</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <ion-button class="export-btn" fill="outline" (click)="exportData()">
+          <ion-icon name="download-outline"></ion-icon>
+          Export
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- ===== STATISTIK ===== -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalKonsumen }}</h3>
+          <p>Total Konsumen</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <ion-icon name="cash-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>Rp {{ totalPenjualan | number }}</h3>
+          <p>Total Penjualan</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalTransaksi }}</h3>
+          <p>Total Transaksi</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple">
+          <ion-icon name="trending-up-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ totalKg | number }} Kg</h3>
+          <p>Total Terjual</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FILTER ===== -->
+    <div class="filter-section">
+      <div class="filter-group">
+        <label>Status</label>
+        <ion-select [(ngModel)]="filterStatus" (ionChange)="loadData()" placeholder="Semua Status" interface="popover">
+          <ion-select-option value="semua">Semua Status</ion-select-option>
+          <ion-select-option value="selesai">✅ Selesai</ion-select-option>
+          <ion-select-option value="pending">⏳ Pending</ion-select-option>
+          <ion-select-option value="batal">❌ Batal</ion-select-option>
+        </ion-select>
+      </div>
+      <div class="filter-group">
+        <label>Periode</label>
+        <ion-select [(ngModel)]="filterPeriode" (ionChange)="loadData()" placeholder="Semua Periode" interface="popover">
+          <ion-select-option value="semua">Semua Periode</ion-select-option>
+          <ion-select-option value="hari">Hari Ini</ion-select-option>
+          <ion-select-option value="minggu">Minggu Ini</ion-select-option>
+          <ion-select-option value="bulan">Bulan Ini</ion-select-option>
+        </ion-select>
+      </div>
+      <div class="filter-group">
+        <label>Cari</label>
+        <ion-searchbar 
+          [(ngModel)]="searchTerm" 
+          (ionInput)="searchKonsumen()"
+          placeholder="Cari nama atau produk..."
+          class="search-bar"
+        ></ion-searchbar>
+      </div>
+    </div>
+
+    <!-- ===== LOADING ===== -->
+    <div *ngIf="isLoading" class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Memuat data...</p>
+    </div>
+
+    <!-- ===== TABLE ===== -->
+    <div class="table-container" *ngIf="!isLoading && filteredData.length > 0">
+      <div class="table-header">
+        <span class="table-count">{{ filteredData.length }} Data</span>
+        <span class="table-info">Last updated: {{ today | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Alamat</th>
+              <th>No Telepon</th>
+              <th>Produk</th>
+              <th>Total Kg</th>
+              <th>Total Harga</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+              <th>Bukti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredData; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>
+                <div class="cell-nama">
+                  <img 
+                    [src]="'https://ui-avatars.com/api/?name=' + item.nama + '&background=2e7d32&color=fff&size=32&bold=true'" 
+                    alt="Avatar"
+                    class="avatar-mini"
+                  />
+                  <span>{{ item.nama }}</span>
+                </div>
+              </td>
+              <td>{{ item.alamat || '-' }}</td>
+              <td>{{ item.no_telepon || '-' }}</td>
+              <td>
+                <span class="produk-badge">{{ item.produk }}</span>
+              </td>
+              <td><strong>{{ item.jumlah_kg }} Kg</strong></td>
+              <td class="harga-cell">Rp {{ item.total_harga | number }}</td>
+              <td>{{ item.tanggal | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <span class="status-badge" [class.selesai]="item.status === 'selesai'"
+                                        [class.pending]="item.status === 'pending'"
+                                        [class.batal]="item.status === 'batal'">
+                  {{ item.status }}
+                </span>
+              </td>
+              <td>
+                <div *ngIf="item.bukti_gambar; else noImage" class="bukti-cell" (click)="viewImage(item.bukti_gambar)">
+                  <img [src]="apiBaseUrl + item.bukti_gambar" alt="Bukti" class="bukti-thumbnail" />
+                  <div class="bukti-overlay-small">
+                    <ion-icon name="expand-outline"></ion-icon>
+                  </div>
+                </div>
+                <ng-template #noImage>
+                  <span class="no-image">-</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== EMPTY ===== -->
+    <div class="empty-state" *ngIf="!isLoading && filteredData.length === 0">
+      <ion-icon name="people-outline"></ion-icon>
+      <h3>Belum Ada Transaksi</h3>
+      <p>Belum ada pembelian yang tercatat</p>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- ========================================== -->
+<!-- 🔥 MODAL LIGHTBOX GAMBAR                   -->
+<!-- ========================================== -->
+<ion-modal [isOpen]="isImageModalOpen" (didDismiss)="closeImageModal()">
+  <ng-template>
+    <ion-content class="lightbox-content" (click)="closeImageModal()">
+      <div class="lightbox-container">
+        <img [src]="previewImageUrl" alt="Preview" />
+        <ion-button class="lightbox-close" fill="clear" (click)="closeImageModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

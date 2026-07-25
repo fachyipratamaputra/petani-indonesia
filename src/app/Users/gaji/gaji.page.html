@@ -82,9 +82,9 @@
           <label>Status</label>
           <ion-select [(ngModel)]="filterStatus" (ionChange)="applyFilter()" placeholder="Semua Status">
             <ion-select-option value="">Semua Status</ion-select-option>
-            <ion-select-option value="dibayar">Sudah Dibayar</ion-select-option>
-            <ion-select-option value="pending">Pending</ion-select-option>
-            <ion-select-option value="gagal">Gagal</ion-select-option>
+            <ion-select-option value="berhasil">Sudah Dibayar</ion-select-option>
+            <ion-select-option value="proses">Diproses</ion-select-option>
+            <ion-select-option value="belum">Belum Dibayar</ion-select-option>
           </ion-select>
         </div>
       </div>
@@ -108,7 +108,7 @@
       <div class="table-header">
         <div class="table-title">
           <h3>📋 Riwayat Pembayaran</h3>
-          <span class="table-count">{{ dataGaji.length }} Data</span>
+          <span class="table-count">{{ totalData }} Data</span>
         </div>
         <ion-button class="export-btn" fill="clear" size="small" (click)="exportData()">
           <ion-icon name="download-outline"></ion-icon>
@@ -123,25 +123,36 @@
               <th>No</th>
               <th>Periode</th>
               <th>Jumlah Gaji</th>
-              <th>Tanggal Bayar</th>
+              <th>Bank / No. Rekening</th>
+              <th>Tanggal Dikirim</th>
+              <th>Bukti Transfer</th>
               <th>Status</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let item of dataGaji; let i = index">
-              <td>{{ i + 1 }}</td>
+              <td>{{ startIndex + i + 1 }}</td>
               <td>{{ item.periode || '-' }}</td>
-              <td class="text-bold">Rp {{ item.jumlah | number }}</td>
-              <td>{{ item.tanggal_bayar || '-' }}</td>
+              <td class="text-bold">Rp {{ item.gaji | number }}</td>
+              <td>
+                <div>{{ item.bank }}</div>
+                <div style="font-size:12px; color:#888;">{{ item.no_rekening }}</div>
+              </td>
+              <td>{{ item.tanggal_kirim || '-' }}</td>
+              <td>
+                <a *ngIf="item.bukti_transfer" [href]="apiBaseUrl + item.bukti_transfer" target="_blank">
+                  <img [src]="apiBaseUrl + item.bukti_transfer" alt="Bukti Transfer"
+                       style="width:44px; height:44px; object-fit:cover; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,0.15);" />
+                </a>
+                <span *ngIf="!item.bukti_transfer" style="color:#aaa; font-size:12px;">-</span>
+              </td>
               <td>
                 <span class="status-badge" 
-                      [class.dibayar]="item.status === 'dibayar'"
-                      [class.pending]="item.status === 'pending'"
-                      [class.gagal]="item.status === 'gagal'">
-                  {{ item.status === 'dibayar' ? '✅ Dibayar' : 
-                     item.status === 'pending' ? '⏳ Pending' : 
-                     '❌ Gagal' }}
+                      [class.dibayar]="item.status === 'berhasil'"
+                      [class.pending]="item.status === 'proses'"
+                      [class.gagal]="item.status === 'belum'">
+                  {{ getStatusLabel(item.status) }}
                 </span>
               </td>
               <td>

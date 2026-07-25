@@ -62,12 +62,22 @@
           <div class="menu-icon-wrapper"><ion-icon name="people-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Pekerja</span>
         </div>
-
+        <!-- Menu Laporan (Admin) -->
+        <div class="menu-item" [class.active]="activeMenu === 'laporan'" (click)="goToLaporan()">
+          <div class="menu-icon-wrapper"><ion-icon name="bar-chart-outline" class="menu-icon"></ion-icon></div>
+          <span class="menu-text">Laporan</span>
+        </div>
         <div class="menu-label">KONTEN</div>
         <!-- 🔥 MENU BERITA -->
         <div class="menu-item" [class.active]="activeMenu === 'berita'" (click)="goToBerita()">
           <div class="menu-icon-wrapper"><ion-icon name="newspaper-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Berita</span>
+        </div>
+
+        <!-- 🔥 MENU KATEGORI (BARU) -->
+        <div class="menu-item" [class.active]="activeMenu === 'kategori'" (click)="goToKategori()">
+          <div class="menu-icon-wrapper"><ion-icon name="pricetags-outline" class="menu-icon"></ion-icon></div>
+          <span class="menu-text">Kategori</span>
         </div>
 
         <!-- Menu Notifikasi -->
@@ -276,21 +286,6 @@
               </div>
             </div>
 
-            <!-- Pendapatan -->
-            <div class="stat-card" (click)="goToPembayaran()">
-              <div class="stat-card-top">
-                <div class="stat-icon red"><ion-icon name="trending-up-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>20%</div>
-              </div>
-              <div class="stat-info">
-                <h3 class="stat-value">Rp {{ totalPendapatan }}</h3>
-                <p class="stat-label">Pendapatan</p>
-              </div>
-              <div class="stat-footer">
-                <span class="stat-sub">Bulan Ini</span>
-                <div class="stat-progress-bar"><div class="stat-progress-fill" style="width:100%"></div></div>
-              </div>
-            </div>
           </div>
 
           <!-- ACTIVITY & CHART -->

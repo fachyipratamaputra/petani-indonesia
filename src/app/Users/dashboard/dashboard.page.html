@@ -31,40 +31,62 @@
 
       <!-- Menu Sidebar -->
       <div class="sidebar-menu">
+        <!-- Dashboard -->
         <div class="menu-item" [class.active]="activeMenu === 'dashboard'" (click)="setActiveMenu('dashboard')">
           <ion-icon name="grid-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Dashboard</span>
         </div>
+
+        <!-- Profil -->
         <div class="menu-item" [class.active]="activeMenu === 'profil'" (click)="setActiveMenu('profil')">
           <ion-icon name="person-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Profil</span>
         </div>
+
+        <!-- Absensi -->
         <div class="menu-item" [class.active]="activeMenu === 'absensi'" (click)="setActiveMenu('absensi')">
           <ion-icon name="calendar-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Absensi</span>
         </div>
+
+        <!-- Gaji -->
         <div class="menu-item" [class.active]="activeMenu === 'gaji'" (click)="setActiveMenu('gaji')">
           <ion-icon name="cash-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Gaji</span>
         </div>
+
+        <!-- Lahan -->
         <div class="menu-item" [class.active]="activeMenu === 'lahan'" (click)="setActiveMenu('lahan')">
           <ion-icon name="map-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Lahan</span>
         </div>
-        <!-- 🔥 MENU BERITA - Navigasi ke halaman terpisah -->
+
+        <!-- 🔥 KONSUMEN -->
+        <div class="menu-item" [class.active]="activeMenu === 'konsumen'" (click)="setActiveMenu('konsumen')">
+          <ion-icon name="people-outline" class="menu-icon"></ion-icon>
+          <span class="menu-text">Konsumen</span>
+        </div>
+
+        <!-- Berita -->
         <div class="menu-item" [class.active]="activeMenu === 'berita'" (click)="setActiveMenu('berita')">
           <ion-icon name="newspaper-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Berita</span>
         </div>
+
+        <!-- Notifikasi -->
         <div class="menu-item" [class.active]="activeMenu === 'notifikasi'" (click)="setActiveMenu('notifikasi')">
           <ion-icon name="notifications-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Notifikasi</span>
           <span class="menu-badge danger" *ngIf="notifikasiBelumDibaca > 0">{{ notifikasiBelumDibaca }}</span>
         </div>
+
+        <!-- Pengaturan -->
         <div class="menu-item" [class.active]="activeMenu === 'pengaturan'" (click)="setActiveMenu('pengaturan')">
           <ion-icon name="settings-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Pengaturan</span>
         </div>
+
+        <!-- Keluar -->
         <div class="menu-item logout-item" (click)="logout()">
           <ion-icon name="log-out-outline" class="menu-icon"></ion-icon>
           <span class="menu-text">Keluar</span>

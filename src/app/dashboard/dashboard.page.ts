@@ -26,33 +26,27 @@ export class DashboardPage implements OnInit, AfterViewInit {
   isLoading: boolean = true;
   pendingCount: number = 0;
   
+  // Semua nilai awal 0, bukan angka dummy. Diisi dari loadDashboard().
   totalPekerja: number = 0;
   pekerjaAktif: number = 0;
   totalKehadiran: number = 0;
   kehadiranHadir: number = 0;
   totalPembayaran: number = 0;
   pembayaranBerhasil: number = 0;
-  totalLahan: number = 5;
-  totalLuasLahan: number = 6.5;
-  totalTanaman: number = 8;
-  tanamanAktif: number = 6;
-  totalPanen: number = 8;
-  totalProduksiPanen: number = 1850;
-  totalPendapatan: string = '25.5 Jt';
+  totalLahan: number = 0;
+  totalLuasLahan: number = 0;
+  totalTanaman: number = 0;
+  // Catatan: tabel `tanaman` tidak punya kolom status aktif/nonaktif,
+  // jadi untuk sementara disamakan dengan totalTanaman.
+  tanamanAktif: number = 0;
+  totalPanen: number = 0;
+  totalProduksiPanen: number = 0;
 
-  activities = [
-    { icon: 'leaf-outline', type: 'plant', text: 'Menanam padi di lahan seluas 2 hektar', time: '2 jam lalu' },
-    { icon: 'checkmark-done-outline', type: 'harvest', text: 'Panen jagung berhasil 500 kg', time: '5 jam lalu' },
-    { icon: 'bug-outline', type: 'pest', text: 'Mengatasi hama wereng dengan pestisida organik', time: '1 hari lalu' },
-    { icon: 'bulb-outline', type: 'tip', text: 'Mempelajari teknik irigasi tetes modern', time: '2 hari lalu' }
-  ];
+  activities: any[] = [];
 
-  popularPlants = [
-    { name: 'Padi', detail: '2 hektar • 70 hari', color: 'linear-gradient(135deg, #2e7d32, #66bb6a)', progress: 85, status: 'healthy' },
-    { name: 'Jagung', detail: '1.5 hektar • 60 hari', color: 'linear-gradient(135deg, #f57c00, #ffb74d)', progress: 70, status: 'warning' },
-    { name: 'Cabai', detail: '0.8 hektar • 45 hari', color: 'linear-gradient(135deg, #c62828, #ef5350)', progress: 95, status: 'healthy' },
-    { name: 'Kedelai', detail: '1 hektar • 50 hari', color: 'linear-gradient(135deg, #4a148c, #7b1fa2)', progress: 45, status: 'danger' }
-  ];
+  popularPlants: any[] = [];
+  // 🔥 Sekarang diisi dari data.tanaman_populer (query agregasi backend),
+  // bukan array statis lagi.
 
   tips = [
     { icon: 'water-outline', title: 'Irigasi Tetes Hemat Air', description: 'Sistem irigasi tetes dapat menghemat air hingga 60%' },
@@ -156,25 +150,102 @@ export class DashboardPage implements OnInit, AfterViewInit {
         
         if (response?.status === 'success') {
           const data = response.data || {};
+
           this.totalPekerja = data.total_pekerja || 0;
           this.pekerjaAktif = data.pekerja_aktif || 0;
+
           this.totalKehadiran = data.total_kehadiran || 0;
           this.kehadiranHadir = data.kehadiran_hadir || 0;
+
           this.totalPembayaran = data.total_pembayaran || 0;
           this.pembayaranBerhasil = data.pembayaran_berhasil || 0;
+
+          // Field ini sudah dikirim backend tapi sebelumnya tidak pernah dibaca
+          this.totalLahan = data.total_lahan || 0;
+          this.totalLuasLahan = data.total_luas_lahan || 0;
+          this.totalTanaman = data.total_tanaman || 0;
+          this.tanamanAktif = this.totalTanaman;
+          this.totalPanen = data.total_panen || 0;
+          this.totalProduksiPanen = data.total_produksi_panen || 0;
+
+          this.activities = (data.aktivitas_terbaru || []).map((item: any) => ({
+            icon: this.getActivityIcon(item.status),
+            type: this.getActivityType(item.status),
+            text: `${item.nama || 'Pekerja'} - ${this.getActivityText(item.status)}`,
+            time: this.formatWaktuRelatif(item.created_at)
+          }));
+
+          // 🔥 Tanaman Populer: dari query agregasi backend (data.tanaman_populer)
+          const tanamanPopuler = data.tanaman_populer || [];
+          const maxProduksi = Math.max(...tanamanPopuler.map((t: any) => Number(t.total_produksi) || 0), 1);
+          const palet = [
+            'linear-gradient(135deg, #2e7d32, #66bb6a)',
+            'linear-gradient(135deg, #f57c00, #ffb74d)',
+            'linear-gradient(135deg, #c62828, #ef5350)',
+            'linear-gradient(135deg, #4a148c, #7b1fa2)',
+            'linear-gradient(135deg, #0277bd, #4fc3f7)'
+          ];
+          this.popularPlants = tanamanPopuler.map((t: any, i: number) => {
+            const produksi = Number(t.total_produksi) || 0;
+            const progress = Math.round((produksi / maxProduksi) * 100);
+            return {
+              name: t.nama_tanaman,
+              detail: `${t.total_luas || 0} hektar • ${t.lama_panen || '-'} hari`,
+              color: palet[i % palet.length],
+              progress: progress,
+              produksi: produksi
+            };
+          });
         }
       },
       error: (error: any) => {
         console.error('❌ Dashboard error:', error);
         this.isLoading = false;
-        this.totalPekerja = 15;
-        this.pekerjaAktif = 13;
-        this.totalKehadiran = 0;
-        this.kehadiranHadir = 0;
-        this.totalPembayaran = 25500000;
-        this.pembayaranBerhasil = 7;
       }
     });
+  }
+
+  getActivityIcon(status: string): string {
+    const icons: { [key: string]: string } = {
+      hadir: 'checkmark-circle-outline',
+      izin: 'document-text-outline',
+      sakit: 'medkit-outline',
+      alpha: 'close-circle-outline'
+    };
+    return icons[status] || 'time-outline';
+  }
+
+  getActivityType(status: string): string {
+    const types: { [key: string]: string } = {
+      hadir: 'harvest',
+      izin: 'tip',
+      sakit: 'pest',
+      alpha: 'pest'
+    };
+    return types[status] || 'plant';
+  }
+
+  getActivityText(status: string): string {
+    const texts: { [key: string]: string } = {
+      hadir: 'melakukan absen hadir',
+      izin: 'mengajukan izin',
+      sakit: 'melaporkan sakit',
+      alpha: 'tidak hadir tanpa keterangan'
+    };
+    return texts[status] || 'melakukan aktivitas';
+  }
+
+  formatWaktuRelatif(dateStr: string): string {
+    if (!dateStr) return '-';
+    const now = new Date();
+    const date = new Date(dateStr);
+    const diffMs = now.getTime() - date.getTime();
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffHours / 24);
+
+    if (diffDays > 0) return `${diffDays} hari lalu`;
+    if (diffHours > 0) return `${diffHours} jam lalu`;
+    return 'Baru saja';
   }
 
   loadPendingCount() {
@@ -231,9 +302,16 @@ export class DashboardPage implements OnInit, AfterViewInit {
     this.router.navigate(['/admin-berita']);
   }
 
-  // 🔥 FIX: route sekarang pakai prefix 'admin-' (admin-notifikasi), bukan 'notification' lagi
+  goToKategori() {
+    this.router.navigate(['/kategori']);
+  }
+
   goToNotifikasi() {
     this.router.navigate(['/admin-notifikasi']);
+  }
+  
+  goToLaporan() {
+    this.router.navigate(['/laporan']);
   }
 
   setActiveMenu(menu: string) {
@@ -254,6 +332,7 @@ export class DashboardPage implements OnInit, AfterViewInit {
       'pekerja': 'Pekerja',
       'pembayaran': 'Pembayaran',
       'berita': 'Berita',
+      'kategori': 'Kategori',
       'notifikasi': 'Notifikasi',
       'bantuan': 'Bantuan',
       'pengaturan': 'Pengaturan'
@@ -272,6 +351,7 @@ export class DashboardPage implements OnInit, AfterViewInit {
       'pekerja': 'Kelola data pekerja',
       'pembayaran': 'Kelola penggajian karyawan',
       'berita': 'Kelola berita dan informasi',
+      'kategori': 'Kelola kategori untuk berita',
       'notifikasi': 'Kelola permintaan dari pengguna',
       'bantuan': 'Pusat bantuan',
       'pengaturan': 'Pengaturan aplikasi'
@@ -289,6 +369,7 @@ export class DashboardPage implements OnInit, AfterViewInit {
       'pekerja': 'people-outline',
       'pembayaran': 'wallet-outline',
       'berita': 'newspaper-outline',
+      'kategori': 'pricetags-outline',
       'notifikasi': 'notifications-outline',
       'bantuan': 'help-circle-outline',
       'pengaturan': 'settings-outline'

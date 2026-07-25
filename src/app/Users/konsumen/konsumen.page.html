@@ -1,0 +1,408 @@
+<ion-content class="konsumen-content">
+  <div class="container">
+    
+    <!-- ===== HEADER ===== -->
+    <div class="page-header">
+      <div class="header-left">
+        <ion-button fill="clear" class="back-btn" (click)="goBack()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </ion-button>
+        <div>
+          <h1 class="page-title">🛒 Data Konsumen</h1>
+          <p class="page-subtitle">Kelola pembelian hasil panen</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <ion-button class="tambah-btn" (click)="openTambahModal()">
+          <ion-icon name="add-outline"></ion-icon>
+          Tambah Transaksi
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- ===== FILTER ===== -->
+    <div class="filter-section">
+      <div class="filter-group">
+        <label>Status</label>
+        <ion-select [(ngModel)]="filterStatus" (ionChange)="loadData()" placeholder="Semua Status" interface="popover">
+          <ion-select-option value="semua">Semua Status</ion-select-option>
+          <ion-select-option value="selesai">✅ Selesai</ion-select-option>
+          <ion-select-option value="pending">⏳ Pending</ion-select-option>
+          <ion-select-option value="batal">❌ Batal</ion-select-option>
+        </ion-select>
+      </div>
+      <div class="filter-group">
+        <label>Cari</label>
+        <ion-searchbar 
+          [(ngModel)]="searchTerm" 
+          (ionInput)="searchKonsumen()"
+          placeholder="Cari nama atau produk..."
+          class="search-bar"
+        ></ion-searchbar>
+      </div>
+    </div>
+
+    <!-- ===== LOADING ===== -->
+    <div *ngIf="isLoading" class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Memuat data...</p>
+    </div>
+
+    <!-- ===== TABLE KONSUMEN ===== -->
+    <div class="table-container" *ngIf="!isLoading && filteredData.length > 0">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Alamat</th>
+              <th>No Telepon</th>
+              <th>Produk</th>
+              <th>Total Kg</th>
+              <th>Total Harga</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+              <!-- 🔥 KOLOM BUKTI GAMBAR -->
+              <th>Bukti Gambar</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredData; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>
+                <div class="cell-nama">
+                  <img 
+                    [src]="'https://ui-avatars.com/api/?name=' + item.nama + '&background=2e7d32&color=fff&size=32&bold=true'" 
+                    alt="Avatar"
+                    class="avatar-mini"
+                  />
+                  <span>{{ item.nama }}</span>
+                </div>
+              </td>
+              <td>{{ item.alamat || '-' }}</td>
+              <td>{{ item.no_telepon || '-' }}</td>
+              <td>
+                <span class="produk-badge">{{ item.produk }}</span>
+              </td>
+              <td><strong>{{ item.jumlah_kg }} Kg</strong></td>
+              <td class="harga-cell">Rp {{ item.total_harga | number }}</td>
+              <td>{{ item.tanggal | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <span class="status-badge" [class.selesai]="item.status === 'selesai'"
+                                        [class.pending]="item.status === 'pending'"
+                                        [class.batal]="item.status === 'batal'">
+                  {{ item.status }}
+                </span>
+              </td>
+              <!-- 🔥 BUKTI GAMBAR -->
+              <td>
+                <div *ngIf="item.bukti_gambar; else noImage" class="bukti-cell" (click)="viewImage(item.bukti_gambar)">
+                  <img [src]="apiBaseUrl + item.bukti_gambar" alt="Bukti" class="bukti-thumbnail" />
+                  <div class="bukti-overlay-small">
+                    <ion-icon name="expand-outline"></ion-icon>
+                  </div>
+                </div>
+                <ng-template #noImage>
+                  <span class="no-image">-</span>
+                </ng-template>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <ion-button fill="clear" size="small" class="view-btn" (click)="viewDetail(item)">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </ion-button>
+                  <ion-button fill="clear" size="small" class="edit-btn" (click)="editTransaksi(item)">
+                    <ion-icon name="create-outline"></ion-icon>
+                  </ion-button>
+                  <ion-button fill="clear" size="small" class="delete-btn" (click)="deleteTransaksi(item)">
+                    <ion-icon name="trash-outline"></ion-icon>
+                  </ion-button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== EMPTY STATE ===== -->
+    <div class="empty-state" *ngIf="!isLoading && filteredData.length === 0">
+      <ion-icon name="people-outline"></ion-icon>
+      <h3>Belum Ada Data</h3>
+      <p>Klik tombol "Tambah Transaksi" untuk mencatat pembelian pertama</p>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- ========================================== -->
+<!-- 🔥 MODAL TAMBAH TRANSAKSI                  -->
+<!-- ========================================== -->
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ isEditing ? 'Edit Transaksi' : 'Tambah Transaksi' }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="modal-content">
+      <div class="modal-body">
+        
+        <!-- Nama Konsumen -->
+        <div class="form-group">
+          <label class="form-label">Nama Konsumen <span class="required">*</span></label>
+          <ion-input 
+            type="text" 
+            placeholder="Masukkan nama konsumen"
+            [(ngModel)]="formData.nama"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- No Telepon -->
+        <div class="form-group">
+          <label class="form-label">No. Telepon</label>
+          <ion-input 
+            type="text" 
+            placeholder="Masukkan no telepon"
+            [(ngModel)]="formData.no_telepon"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Alamat -->
+        <div class="form-group">
+          <label class="form-label">Alamat</label>
+          <ion-textarea 
+            placeholder="Masukkan alamat konsumen"
+            [(ngModel)]="formData.alamat"
+            class="form-textarea"
+            rows="2"
+          ></ion-textarea>
+        </div>
+
+        <div class="divider-line">
+          <span>📦 Detail Pembelian</span>
+        </div>
+
+        <!-- Produk -->
+        <div class="form-group">
+          <label class="form-label">Produk <span class="required">*</span></label>
+          <ion-select 
+            [(ngModel)]="formData.produk" 
+            interface="action-sheet"
+            class="form-select"
+            placeholder="Pilih produk"
+          >
+            <ion-select-option value="Padi">🌾 Padi</ion-select-option>
+            <ion-select-option value="Jagung">🌽 Jagung</ion-select-option>
+            <ion-select-option value="Kedelai">🫘 Kedelai</ion-select-option>
+            <ion-select-option value="Cabai">🌶️ Cabai</ion-select-option>
+            <ion-select-option value="Bawang">🧅 Bawang</ion-select-option>
+            <ion-select-option value="Kentang">🥔 Kentang</ion-select-option>
+            <ion-select-option value="Lainnya">📦 Lainnya</ion-select-option>
+          </ion-select>
+        </div>
+
+        <!-- Jumlah Kg -->
+        <div class="form-group">
+          <label class="form-label">Jumlah (Kg) <span class="required">*</span></label>
+          <ion-input 
+            type="number" 
+            placeholder="Masukkan jumlah kg"
+            [(ngModel)]="formData.jumlah_kg"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Harga per Kg -->
+        <div class="form-group">
+          <label class="form-label">Harga per Kg (Rp) <span class="required">*</span></label>
+          <ion-input 
+            type="number" 
+            placeholder="Masukkan harga per kg"
+            [(ngModel)]="formData.harga_per_kg"
+            (ionChange)="calculateTotal()"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Total Harga (Auto) -->
+        <div class="form-group total-display">
+          <label class="form-label">Total Harga</label>
+          <div class="total-box">
+            <span class="total-amount">Rp {{ (formData.jumlah_kg * formData.harga_per_kg) | number }}</span>
+          </div>
+        </div>
+
+        <!-- Tanggal Pembelian -->
+        <div class="form-group">
+          <label class="form-label">Tanggal Pembelian <span class="required">*</span></label>
+          <ion-input 
+            type="date" 
+            [(ngModel)]="formData.tanggal"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <ion-select 
+            [(ngModel)]="formData.status" 
+            interface="action-sheet"
+            class="form-select"
+          >
+            <ion-select-option value="selesai">✅ Selesai</ion-select-option>
+            <ion-select-option value="pending">⏳ Pending</ion-select-option>
+            <ion-select-option value="batal">❌ Batal</ion-select-option>
+          </ion-select>
+        </div>
+
+        <!-- 🔥 BUKTI GAMBAR -->
+        <div class="form-group">
+          <label class="form-label">Bukti Gambar</label>
+          <div class="upload-area" (click)="triggerFileInput()">
+            <div *ngIf="!formData.gambarPreview" class="upload-placeholder">
+              <ion-icon name="cloud-upload-outline"></ion-icon>
+              <p>Klik untuk upload bukti</p>
+              <span>PNG, JPG, GIF max 5MB</span>
+            </div>
+            <div *ngIf="formData.gambarPreview" class="upload-preview">
+              <img [src]="formData.gambarPreview" alt="Preview">
+              <ion-button fill="clear" class="remove-image" (click)="removeImage($event)">
+                <ion-icon name="close-circle"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+          <input 
+            type="file" 
+            #fileInput 
+            (change)="onFileSelected($event)" 
+            accept="image/*"
+            style="display: none"
+          >
+        </div>
+
+        <!-- Keterangan -->
+        <div class="form-group">
+          <label class="form-label">Keterangan</label>
+          <ion-textarea 
+            placeholder="Tambahkan catatan (opsional)"
+            [(ngModel)]="formData.keterangan"
+            class="form-textarea"
+            rows="2"
+          ></ion-textarea>
+        </div>
+
+        <!-- Tombol -->
+        <div class="modal-actions">
+          <ion-button class="cancel-modal-btn" fill="outline" (click)="closeModal()">
+            Batal
+          </ion-button>
+          <ion-button 
+            class="submit-modal-btn" 
+            (click)="simpanTransaksi()"
+            [disabled]="!formData.nama || !formData.produk || !formData.jumlah_kg || !formData.harga_per_kg || !formData.tanggal || isLoadingModal"
+          >
+            <ion-spinner *ngIf="isLoadingModal" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoadingModal">{{ isEditing ? 'Update' : 'Simpan' }}</span>
+          </ion-button>
+        </div>
+
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- ========================================== -->
+<!-- 🔥 MODAL DETAIL TRANSAKSI                  -->
+<!-- ========================================== -->
+<ion-modal [isOpen]="isDetailModalOpen" (didDismiss)="closeDetailModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>📋 Detail Transaksi</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeDetailModal()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="modal-content">
+      <div class="detail-body" *ngIf="selectedTransaksi">
+        <div class="detail-item">
+          <span class="detail-label">Nama</span>
+          <span class="detail-value">{{ selectedTransaksi.nama }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Alamat</span>
+          <span class="detail-value">{{ selectedTransaksi.alamat || '-' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">No Telepon</span>
+          <span class="detail-value">{{ selectedTransaksi.no_telepon || '-' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Produk</span>
+          <span class="detail-value">{{ selectedTransaksi.produk }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Jumlah</span>
+          <span class="detail-value">{{ selectedTransaksi.jumlah_kg }} Kg</span>
+        </div>
+        <div class="detail-item highlight">
+          <span class="detail-label">Total Harga</span>
+          <span class="detail-value total">Rp {{ selectedTransaksi.total_harga | number }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Tanggal</span>
+          <span class="detail-value">{{ selectedTransaksi.tanggal | date:'dd MMM yyyy' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Status</span>
+          <span class="detail-value status-badge" [class.selesai]="selectedTransaksi.status === 'selesai'"
+                                            [class.pending]="selectedTransaksi.status === 'pending'"
+                                            [class.batal]="selectedTransaksi.status === 'batal'">
+            {{ selectedTransaksi.status }}
+          </span>
+        </div>
+        <!-- 🔥 BUKTI GAMBAR DI DETAIL -->
+        <div class="detail-item" *ngIf="selectedTransaksi.bukti_gambar">
+          <span class="detail-label">Bukti Gambar</span>
+          <div class="detail-bukti" (click)="viewImage(selectedTransaksi.bukti_gambar)">
+            <img [src]="apiBaseUrl + selectedTransaksi.bukti_gambar" alt="Bukti" />
+          </div>
+        </div>
+        <div class="detail-item" *ngIf="!selectedTransaksi.bukti_gambar">
+          <span class="detail-label">Bukti Gambar</span>
+          <span class="detail-value" style="color:#999;">Tidak ada gambar</span>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- ========================================== -->
+<!-- 🔥 MODAL LIGHTBOX GAMBAR                   -->
+<!-- ========================================== -->
+<ion-modal [isOpen]="isImageModalOpen" (didDismiss)="closeImageModal()">
+  <ng-template>
+    <ion-content class="lightbox-content" (click)="closeImageModal()">
+      <div class="lightbox-container">
+        <img [src]="previewImageUrl" alt="Preview" />
+        <ion-button class="lightbox-close" fill="clear" (click)="closeImageModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

@@ -27,32 +27,12 @@
     <!-- ===== INFO CARDS ===== -->
     <div class="info-cards">
       <div class="info-card">
-        <div class="info-card-icon green">
-          <ion-icon name="person-outline"></ion-icon>
+        <div class="info-card-icon teal">
+          <ion-icon name="people-outline"></ion-icon>
         </div>
         <div class="info-card-content">
-          <span class="info-card-label">Nama Petani</span>
-          <span class="info-card-value">FACHYI PRATAMA PUTRA</span>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-card-icon blue">
-          <ion-icon name="id-card-outline"></ion-icon>
-        </div>
-        <div class="info-card-content">
-          <span class="info-card-label">NIK</span>
-          <span class="info-card-value">51240075</span>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-card-icon orange">
-          <ion-icon name="map-outline"></ion-icon>
-        </div>
-        <div class="info-card-content">
-          <span class="info-card-label">Lahan</span>
-          <span class="info-card-value">Lahan Sawah 2 Hektar</span>
+          <span class="info-card-label">Total Pekerja</span>
+          <span class="info-card-value">{{ pekerja.length }}</span>
         </div>
       </div>
 
@@ -61,18 +41,8 @@
           <ion-icon name="calendar-outline"></ion-icon>
         </div>
         <div class="info-card-content">
-          <span class="info-card-label">Periode</span>
-          <span class="info-card-value">Juli 2026</span>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-card-icon teal">
-          <ion-icon name="people-outline"></ion-icon>
-        </div>
-        <div class="info-card-content">
-          <span class="info-card-label">Total Pekerja</span>
-          <span class="info-card-value">{{ pekerja.length }}</span>
+          <span class="info-card-label">Tanggal</span>
+          <span class="info-card-value">{{ selectedTanggal }}</span>
         </div>
       </div>
 
@@ -87,182 +57,193 @@
       </div>
     </div>
 
-    <!-- ===== FILTER ===== -->
-    <div class="filter-section" *ngIf="showFilter">
-      <div class="filter-grid">
-        <div class="filter-item">
-          <label class="filter-label">Status Kehadiran</label>
-          <ion-select [(ngModel)]="selectedStatus" interface="action-sheet" (ionChange)="onFilterChange()">
-            <ion-select-option value="semua">Semua</ion-select-option>
-            <ion-select-option value="hadir">Hadir</ion-select-option>
-            <ion-select-option value="izin">Izin</ion-select-option>
-            <ion-select-option value="sakit">Sakit</ion-select-option>
-            <ion-select-option value="alpha">Alpha</ion-select-option>
-          </ion-select>
-        </div>
-        <div class="filter-item">
-          <label class="filter-label">Status Aktif</label>
-          <ion-select [(ngModel)]="selectedAktif" interface="action-sheet" (ionChange)="onFilterChange()">
-            <ion-select-option value="semua">Semua</ion-select-option>
-            <ion-select-option value="aktif">Aktif</ion-select-option>
-            <ion-select-option value="tidak">Tidak Aktif</ion-select-option>
-          </ion-select>
-        </div>
-        <div class="filter-item">
-          <label class="filter-label">Tanggal</label>
-          <ion-input 
-            type="date" 
-            [(ngModel)]="selectedTanggal" 
-            (ionChange)="onFilterChange()"
-            class="date-input"
-          ></ion-input>
-        </div>
-      </div>
+    <!-- ===== LOADING ===== -->
+    <div class="loading-container" *ngIf="isLoading" style="text-align:center; padding: 40px;">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Memuat data...</p>
     </div>
 
-    <!-- ===== TABLE ===== -->
-    <div class="table-card">
-      <div class="table-header">
-        <div class="table-title-wrapper">
-          <h4 class="table-title">📋 Daftar Kehadiran Pekerja</h4>
-          <span class="table-subtitle">Menampilkan {{ filteredPekerja.length }} dari {{ pekerja.length }} pekerja</span>
+    <ng-container *ngIf="!isLoading">
+
+      <!-- ===== FILTER ===== -->
+      <div class="filter-section" *ngIf="showFilter">
+        <div class="filter-grid">
+          <div class="filter-item">
+            <label class="filter-label">Status Kehadiran</label>
+            <ion-select [(ngModel)]="selectedStatus" interface="action-sheet" (ionChange)="filterData()">
+              <ion-select-option value="semua">Semua</ion-select-option>
+              <ion-select-option value="hadir">Hadir</ion-select-option>
+              <ion-select-option value="izin">Izin</ion-select-option>
+              <ion-select-option value="sakit">Sakit</ion-select-option>
+              <ion-select-option value="alpha">Alpha</ion-select-option>
+              <ion-select-option value="belum">Belum Absen</ion-select-option>
+            </ion-select>
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">Status Aktif</label>
+            <ion-select [(ngModel)]="selectedAktif" interface="action-sheet" (ionChange)="filterData()">
+              <ion-select-option value="semua">Semua</ion-select-option>
+              <ion-select-option value="aktif">Aktif</ion-select-option>
+              <ion-select-option value="tidak">Tidak Aktif</ion-select-option>
+            </ion-select>
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">Tanggal</label>
+            <ion-input 
+              type="date" 
+              [(ngModel)]="selectedTanggal" 
+              (ionChange)="onFilterChange()"
+              class="date-input"
+            ></ion-input>
+          </div>
         </div>
-        <!-- 🔥 TOMBOL TAMBAH - sekarang buka modal, bukan alert -->
-        <ion-button class="tambah-btn" fill="solid" size="small" (click)="openModal()">
-          <ion-icon name="add-outline"></ion-icon>
-          Tambah
-        </ion-button>
       </div>
 
-      <div class="table-wrapper">
-        <table class="kehadiran-table">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama Pekerja</th>
-              <th>Posisi</th>
-              <th>Status</th>
-              <th>Alasan</th>
-              <th>Aktif</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let item of filteredPekerja; let i = index">
-              <td>{{ i + 1 }}</td>
-              <td>
-                <div class="pekerja-info">
-                  <img 
-                    [src]="'https://ui-avatars.com/api/?name=' + item.nama + '&background=2e7d32&color=fff&size=64&bold=true'"
-                    alt="Avatar"
-                    class="avatar-small"
-                  />
-                  <span class="nama-pekerja" [class.tidak-aktif]="!item.aktif">{{ item.nama }}</span>
-                </div>
-              </td>
-              <td><span class="role-badge">{{ item.posisi }}</span></td>
-              <td>
-                <span class="status-badge" [class.hadir]="item.status === 'hadir'" [class.izin]="item.status === 'izin'" [class.sakit]="item.status === 'sakit'" [class.alpha]="item.status === 'alpha'">
-                  {{ item.status === 'hadir' ? '✅ Hadir' : item.status === 'izin' ? '⏰ Izin' : item.status === 'sakit' ? '💊 Sakit' : '❌ Alpha' }}
-                </span>
-              </td>
-              <td>
-                <ion-input 
-                  type="text" 
-                  placeholder="Alasan..."
-                  [(ngModel)]="item.alasan"
-                  class="alasan-input"
-                  [disabled]="item.status === 'hadir'"
-                ></ion-input>
-              </td>
-              <td>
-                <span class="aktif-label" [class.aktif]="item.aktif" [class.tidak]="!item.aktif">
-                  {{ item.aktif ? '✅ Aktif' : '❌ Tidak Aktif' }}
-                </span>
-              </td>
-              <td>
-                <ion-button fill="clear" size="small" class="hapus-btn" (click)="hapusKaryawan(item)">
-                  <ion-icon name="trash-outline"></ion-icon>
-                </ion-button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- ===== TABLE FOOTER ===== -->
-      <div class="table-footer">
-        <div class="footer-left">
-          <span>Rows per page:</span>
-          <ion-select [(ngModel)]="rowsPerPage" interface="action-sheet" (ionChange)="onRowsPerPageChange()">
-            <ion-select-option value="5">5</ion-select-option>
-            <ion-select-option value="10">10</ion-select-option>
-            <ion-select-option value="25">25</ion-select-option>
-            <ion-select-option value="50">50</ion-select-option>
-          </ion-select>
-          <span>{{ getPaginationText() }}</span>
-        </div>
-        <div class="footer-right">
-          <ion-button fill="clear" size="small" (click)="prevPage()" [disabled]="currentPage === 1">
-            <ion-icon name="chevron-back-outline"></ion-icon>
-          </ion-button>
-          <span class="page-info">{{ currentPage }} - {{ totalPages }} of {{ totalPages }}</span>
-          <ion-button fill="clear" size="small" (click)="nextPage()" [disabled]="currentPage === totalPages">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
+      <!-- ===== TABLE ===== -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title-wrapper">
+            <h4 class="table-title">📋 Daftar Kehadiran Pekerja</h4>
+            <span class="table-subtitle">Menampilkan {{ filteredPekerja.length }} dari {{ pekerja.length }} pekerja</span>
+          </div>
+          <ion-button class="tambah-btn" fill="solid" size="small" (click)="openModal()">
+            <ion-icon name="add-outline"></ion-icon>
+            Tambah
           </ion-button>
         </div>
-      </div>
-    </div>
 
-    <!-- ===== SUMMARY ===== -->
-    <div class="summary-card">
-      <div class="summary-header">
-        <h4 class="summary-title">📊 Ringkasan Kehadiran</h4>
-        <span class="summary-date">{{ todayDate | date:'EEEE, dd MMMM yyyy' }}</span>
-      </div>
-      <div class="summary-grid">
-        <div class="summary-item hadir">
-          <div class="summary-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
-          <div class="summary-info">
-            <span class="summary-value">{{ totalHadir }}</span>
-            <span class="summary-label">Hadir</span>
-          </div>
-          <div class="summary-percent">{{ hitungPersentase('hadir') }}%</div>
+        <div class="table-wrapper">
+          <table class="kehadiran-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Pekerja</th>
+                <th>Posisi</th>
+                <th>Status</th>
+                <th>Alasan</th>
+                <th>Aktif</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of filteredPekerja; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>
+                  <div class="pekerja-info">
+                    <img 
+                      [src]="'https://ui-avatars.com/api/?name=' + item.nama + '&background=2e7d32&color=fff&size=64&bold=true'"
+                      alt="Avatar"
+                      class="avatar-small"
+                    />
+                    <span class="nama-pekerja" [class.tidak-aktif]="!item.aktif">{{ item.nama }}</span>
+                  </div>
+                </td>
+                <td><span class="role-badge">{{ item.posisi }}</span></td>
+                <td>
+                  <!-- 🔥 Admin cuma LIHAT status, gak bisa edit — status otomatis dari aksi absen pekerja sendiri -->
+                  <span class="status-badge" 
+                        [class.hadir]="item.status === 'hadir'" 
+                        [class.izin]="item.status === 'izin'" 
+                        [class.sakit]="item.status === 'sakit'" 
+                        [class.alpha]="item.status === 'alpha' || item.status === 'belum'">
+                    {{ item.status === 'hadir' ? '✅ Hadir' 
+                       : item.status === 'izin' ? '⏰ Izin' 
+                       : item.status === 'sakit' ? '💊 Sakit' 
+                       : item.status === 'alpha' ? '❌ Alpha' 
+                       : '⚪ Belum Absen' }}
+                  </span>
+                </td>
+                <td>
+                  {{ item.alasan || '-' }}
+                </td>
+                <td>
+                  <ion-toggle 
+                    [(ngModel)]="item.aktif" 
+                    (ionChange)="toggleAktif(item)"
+                  ></ion-toggle>
+                </td>
+                <td>
+                  <ion-button fill="clear" size="small" class="hapus-btn" (click)="hapusKaryawan(item)">
+                    <ion-icon name="trash-outline"></ion-icon>
+                  </ion-button>
+                </td>
+              </tr>
+              <tr *ngIf="filteredPekerja.length === 0">
+                <td colspan="7" style="text-align:center; padding: 24px; color: #888;">
+                  Tidak ada data pekerja untuk filter ini
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="summary-item izin">
-          <div class="summary-icon"><ion-icon name="time-outline"></ion-icon></div>
-          <div class="summary-info">
-            <span class="summary-value">{{ totalIzin }}</span>
-            <span class="summary-label">Izin</span>
-          </div>
-          <div class="summary-percent">{{ hitungPersentase('izin') }}%</div>
-        </div>
-        <div class="summary-item sakit">
-          <div class="summary-icon"><ion-icon name="medkit-outline"></ion-icon></div>
-          <div class="summary-info">
-            <span class="summary-value">{{ totalSakit }}</span>
-            <span class="summary-label">Sakit</span>
-          </div>
-          <div class="summary-percent">{{ hitungPersentase('sakit') }}%</div>
-        </div>
-        <div class="summary-item alpha">
-          <div class="summary-icon"><ion-icon name="close-circle-outline"></ion-icon></div>
-          <div class="summary-info">
-            <span class="summary-value">{{ totalAlpha }}</span>
-            <span class="summary-label">Alpha</span>
-          </div>
-          <div class="summary-percent">{{ hitungPersentase('alpha') }}%</div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ===== SAVE ALL ===== -->
-    <div class="save-all-section">
-      <ion-button class="save-all-btn" expand="block" (click)="saveAll()">
-        <ion-icon name="save-outline" slot="start"></ion-icon>
-        Simpan Semua Perubahan
-      </ion-button>
-    </div>
+        <!-- ===== TABLE FOOTER ===== -->
+        <div class="table-footer">
+          <div class="footer-left">
+            <span>Rows per page:</span>
+            <ion-select [(ngModel)]="rowsPerPage" interface="action-sheet" (ionChange)="onRowsPerPageChange()">
+              <ion-select-option value="5">5</ion-select-option>
+              <ion-select-option value="10">10</ion-select-option>
+              <ion-select-option value="25">25</ion-select-option>
+              <ion-select-option value="50">50</ion-select-option>
+            </ion-select>
+            <span>{{ getPaginationText() }}</span>
+          </div>
+          <div class="footer-right">
+            <ion-button fill="clear" size="small" (click)="prevPage()" [disabled]="currentPage === 1">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </ion-button>
+            <span class="page-info">{{ currentPage }} - {{ totalPages }} of {{ totalPages }}</span>
+            <ion-button fill="clear" size="small" (click)="nextPage()" [disabled]="currentPage === totalPages">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUMMARY ===== -->
+      <div class="summary-card">
+        <div class="summary-header">
+          <h4 class="summary-title">📊 Ringkasan Kehadiran</h4>
+          <span class="summary-date">{{ selectedTanggal }}</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item hadir">
+            <div class="summary-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
+            <div class="summary-info">
+              <span class="summary-value">{{ totalHadir }}</span>
+              <span class="summary-label">Hadir</span>
+            </div>
+            <div class="summary-percent">{{ hitungPersentase('hadir') }}%</div>
+          </div>
+          <div class="summary-item izin">
+            <div class="summary-icon"><ion-icon name="time-outline"></ion-icon></div>
+            <div class="summary-info">
+              <span class="summary-value">{{ totalIzin }}</span>
+              <span class="summary-label">Izin</span>
+            </div>
+            <div class="summary-percent">{{ hitungPersentase('izin') }}%</div>
+          </div>
+          <div class="summary-item sakit">
+            <div class="summary-icon"><ion-icon name="medkit-outline"></ion-icon></div>
+            <div class="summary-info">
+              <span class="summary-value">{{ totalSakit }}</span>
+              <span class="summary-label">Sakit</span>
+            </div>
+            <div class="summary-percent">{{ hitungPersentase('sakit') }}%</div>
+          </div>
+          <div class="summary-item alpha">
+            <div class="summary-icon"><ion-icon name="close-circle-outline"></ion-icon></div>
+            <div class="summary-info">
+              <span class="summary-value">{{ totalAlpha }}</span>
+              <span class="summary-label">Alpha</span>
+            </div>
+            <div class="summary-percent">{{ hitungPersentase('alpha') }}%</div>
+          </div>
+        </div>
+      </div>
+
+    </ng-container>
 
   </div>
 </ion-content>
@@ -292,6 +273,7 @@
             type="text" 
             placeholder="Masukkan nama lengkap"
             [(ngModel)]="formData.nama"
+            (ionInput)="onNamaChange()"
             class="form-input"
           ></ion-input>
         </div>
@@ -313,43 +295,70 @@
           </ion-select>
         </div>
 
-        <!-- Status Kehadiran Awal -->
+        <!-- Username -->
         <div class="form-group">
-          <label class="form-label">Status Kehadiran</label>
-          <ion-select 
-            [(ngModel)]="formData.status" 
-            interface="action-sheet"
-            class="form-select"
-          >
-            <ion-select-option value="hadir">Hadir</ion-select-option>
-            <ion-select-option value="izin">Izin</ion-select-option>
-            <ion-select-option value="sakit">Sakit</ion-select-option>
-            <ion-select-option value="alpha">Alpha</ion-select-option>
-          </ion-select>
-        </div>
-
-        <!-- Alasan (kalau status bukan hadir) -->
-        <div class="form-group" *ngIf="formData.status !== 'hadir'">
-          <label class="form-label">Alasan</label>
+          <label class="form-label">Username <span class="required">*</span></label>
           <ion-input 
             type="text" 
-            placeholder="Masukkan alasan"
-            [(ngModel)]="formData.alasan"
+            placeholder="Otomatis dari nama, bisa diedit"
+            [(ngModel)]="formData.username"
             class="form-input"
           ></ion-input>
         </div>
 
-        <!-- Status Aktif -->
+        <!-- Email -->
         <div class="form-group">
-          <label class="form-label">Status Aktif</label>
-          <ion-select 
-            [(ngModel)]="formData.aktif" 
-            interface="action-sheet"
-            class="form-select"
-          >
-            <ion-select-option [value]="true">Aktif</ion-select-option>
-            <ion-select-option [value]="false">Tidak Aktif</ion-select-option>
-          </ion-select>
+          <label class="form-label">Email <span class="required">*</span></label>
+          <ion-input 
+            type="email" 
+            placeholder="Masukkan email"
+            [(ngModel)]="formData.email"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label">Password <span class="required">*</span></label>
+          <ion-input 
+            type="password" 
+            placeholder="Minimal 6 karakter"
+            [(ngModel)]="formData.password"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- No. Telepon -->
+        <div class="form-group">
+          <label class="form-label">No. Telepon</label>
+          <ion-input 
+            type="text" 
+            placeholder="Opsional"
+            [(ngModel)]="formData.no_telepon"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Lahan -->
+        <div class="form-group">
+          <label class="form-label">Lahan</label>
+          <ion-input 
+            type="text" 
+            placeholder="Opsional, misal: Lahan A"
+            [(ngModel)]="formData.lahan"
+            class="form-input"
+          ></ion-input>
+        </div>
+
+        <!-- Alamat -->
+        <div class="form-group">
+          <label class="form-label">Alamat</label>
+          <ion-input 
+            type="text" 
+            placeholder="Opsional"
+            [(ngModel)]="formData.alamat"
+            class="form-input"
+          ></ion-input>
         </div>
 
         <!-- Tombol Aksi -->
@@ -360,10 +369,13 @@
           <ion-button 
             class="submit-modal-btn" 
             (click)="simpanKaryawan()"
-            [disabled]="!formData.nama || !formData.posisi"
+            [disabled]="!formData.nama || !formData.posisi || !formData.username || !formData.email || !formData.password || isSaving"
           >
-            <ion-icon name="save-outline" slot="start"></ion-icon>
-            Simpan
+            <ion-spinner *ngIf="isSaving" name="crescent"></ion-spinner>
+            <span *ngIf="!isSaving">
+              <ion-icon name="save-outline" slot="start"></ion-icon>
+              Simpan
+            </span>
           </ion-button>
         </div>
       </div>

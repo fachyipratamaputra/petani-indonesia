@@ -140,7 +140,7 @@ export class ApiService {
   }
 
   // ==========================================
-  // PEMBAYARAN
+  // 💰 PEMBAYARAN (LENGKAP)
   // ==========================================
   getPembayaran(periode?: string): Observable<any> {
     const url = periode ? `${this.baseUrl}/pembayaran?periode=${periode}` : `${this.baseUrl}/pembayaran`;
@@ -154,8 +154,36 @@ export class ApiService {
     return this.http.get(url, { headers: this.getHeaders() });
   }
 
+  getGajiSaya(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/pembayaran/saya`, { headers: this.getHeaders() });
+  }
+
+  // 🔥 CREATE PEMBAYARAN
   savePembayaran(data: any): Observable<any> {
     return this.http.post(`${this.baseUrl}/pembayaran`, data, { headers: this.getHeaders() });
+  }
+
+  // 🔥 UPDATE PEMBAYARAN (DENGAN FORM DATA)
+  updatePembayaran(id: number, data: FormData): Observable<any> {
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.getToken()}`
+    });
+    // Jangan set Content-Type, biar browser yang set multipart/form-data
+    return this.http.put(`${this.baseUrl}/pembayaran/${id}`, data, { headers });
+  }
+
+  // 🔥 UPDATE PEMBAYARAN (DENGAN JSON)
+  updatePembayaranJson(id: number, data: any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/pembayaran/${id}`, data, { headers: this.getHeaders() });
+  }
+
+  kirimGajiDenganBukti(id: number, buktiFile: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('bukti', buktiFile);
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.getToken()}`
+    });
+    return this.http.put(`${this.baseUrl}/pembayaran/${id}/kirim`, formData, { headers });
   }
 
   kirimGaji(id: number, status: string): Observable<any> {
@@ -178,11 +206,11 @@ export class ApiService {
   // ==========================================
   // 📰 BERITA (UNIVERSAL)
   // ==========================================
-  getBerita(kategori?: string, status?: string): Observable<any> {
+  getBerita(kategoriId?: number | string, status?: string): Observable<any> {
     let url = `${this.baseUrl}/berita`;
     const params = [];
-    if (kategori && kategori !== 'semua' && kategori !== '') {
-      params.push(`kategori=${encodeURIComponent(kategori)}`);
+    if (kategoriId && kategoriId !== 'semua' && kategoriId !== '') {
+      params.push(`kategori_id=${encodeURIComponent(kategoriId)}`);
     }
     if (status && status !== 'semua' && status !== '') {
       params.push(`status=${encodeURIComponent(status)}`);
@@ -215,11 +243,11 @@ export class ApiService {
     return this.http.get(`${this.baseUrl}/berita/kategori/list`, { headers: this.getHeaders() });
   }
 
-  getBeritaPublic(kategori?: string, limit?: number): Observable<any> {
+  getBeritaPublic(kategoriId?: number | string, limit?: number): Observable<any> {
     let url = `${this.baseUrl}/berita/public`;
     const params = [];
-    if (kategori && kategori !== 'semua' && kategori !== '') {
-      params.push(`kategori=${encodeURIComponent(kategori)}`);
+    if (kategoriId && kategoriId !== 'semua' && kategoriId !== '') {
+      params.push(`kategori_id=${encodeURIComponent(kategoriId)}`);
     }
     if (limit) {
       params.push(`limit=${limit}`);
@@ -228,6 +256,25 @@ export class ApiService {
       url += `?${params.join('&')}`;
     }
     return this.http.get(url);
+  }
+
+  // ==========================================
+  // 📂 KATEGORI
+  // ==========================================
+  getKategori(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/kategori`, { headers: this.getHeaders() });
+  }
+
+  createKategori(data: { nama: string; icon?: string | null }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/kategori`, data, { headers: this.getHeaders() });
+  }
+
+  updateKategori(id: number, data: { nama: string; icon?: string | null }): Observable<any> {
+    return this.http.put(`${this.baseUrl}/kategori/${id}`, data, { headers: this.getHeaders() });
+  }
+
+  deleteKategori(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/kategori/${id}`, { headers: this.getHeaders() });
   }
 
   // ==========================================
@@ -302,6 +349,40 @@ export class ApiService {
 
   deleteLahan(id: number): Observable<any> {
     return this.http.delete(`${this.baseUrl}/lahan/${id}`, { headers: this.getHeaders() });
+  }
+  
+
+  // ==========================================
+  // 🛒 KONSUMEN
+  // ==========================================
+  getKonsumen(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/konsumen`, { headers: this.getHeaders() });
+  }
+
+  getKonsumenWithTransaksi(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/konsumen`, { headers: this.getHeaders() });
+  }
+
+  getKonsumenById(id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/konsumen/${id}`, { headers: this.getHeaders() });
+  }
+
+  createTransaksiKonsumen(data: FormData): Observable<any> {
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.getToken()}`
+    });
+    return this.http.post(`${this.baseUrl}/konsumen`, data, { headers });
+  }
+
+  updateTransaksiKonsumen(id: number, data: FormData): Observable<any> {
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.getToken()}`
+    });
+    return this.http.put(`${this.baseUrl}/konsumen/${id}`, data, { headers });
+  }
+
+  deleteTransaksiKonsumen(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/konsumen/${id}`, { headers: this.getHeaders() });
   }
 
   // ==========================================

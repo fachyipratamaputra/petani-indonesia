@@ -170,32 +170,9 @@ export class KehadiranPage implements OnInit {
     return Math.round((count / total) * 100);
   }
 
-  // ============================================
-  // 🔥 UPDATE STATUS KEHADIRAN — sekarang beneran simpan ke backend
-  // ============================================
-  updateStatus(item: any) {
-    if (item.status === 'hadir') item.alasan = '-';
-
-    this.apiService.saveKehadiran({
-      pekerja_id: item.pekerjaId,
-      tanggal: this.selectedTanggal,
-      status: item.status,
-      alasan: item.alasan
-    }).subscribe({
-      next: () => {
-        this.hitungStatistik();
-      },
-      error: (err: any) => {
-        console.error('Gagal update status kehadiran:', err);
-        alert('⚠️ Gagal menyimpan perubahan status. Coba lagi.');
-      }
-    });
-  }
-
-  updateAlasan(item: any) {
-    // Simpan alasan bareng status saat blur/ganti (dipicu manual dari template kalau perlu)
-    this.updateStatus(item);
-  }
+  // 🔥 Status kehadiran sekarang READ-ONLY untuk admin (otomatis dari
+  // aksi absen pekerja sendiri di halaman mereka). Fungsi update manual
+  // dihapus supaya admin gak bisa ubah data absen pekerja.
 
   // ============================================
   // 🔥 TOGGLE AKTIF/TIDAK AKTIF — ini status PEKERJA, beda dari kehadiran

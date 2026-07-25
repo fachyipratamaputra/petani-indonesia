@@ -1,4 +1,12 @@
 <ion-content class="profile-content">
+  <!-- ===== BACKGROUND GRADIENT ===== -->
+  <div class="background-gradient">
+    <div class="gradient-overlay"></div>
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
   <div class="profile-container">
     <!-- ===== HEADER ===== -->
     <div class="profile-header">
@@ -13,75 +21,88 @@
 
     <!-- ===== PROFIL CARD ===== -->
     <div class="profile-card">
+      <!-- Decorative Elements -->
+      <div class="card-decoration">
+        <div class="decoration-circle"></div>
+        <div class="decoration-circle-2"></div>
+      </div>
+      
       <div class="profile-avatar-section">
         <div class="avatar-wrapper">
           <img 
-            [src]="profile.avatar || 'https://ui-avatars.com/api/?name=' + profile.nama + '&background=2e7d32&color=fff&size=200&bold=true'" 
+            [src]="avatarUrl" 
             alt="Profile"
             class="profile-avatar"
           />
           <div class="avatar-edit" (click)="changeAvatar()">
             <ion-icon name="camera-outline"></ion-icon>
           </div>
+          <div class="online-status"></div>
         </div>
         <h2 class="profile-name">{{ profile.nama }}</h2>
         <p class="profile-role">👨‍🌾 {{ profile.role }}</p>
-        <div class="profile-status">
-          <span class="status-dot"></span>
-          <span class="status-text">Aktif</span>
-        </div>
-      </div>
-
-      <div class="profile-stats">
-        <div class="stat-item">
-          <span class="stat-value">{{ profile.totalLahan }}</span>
-          <span class="stat-label">Lahan</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-value">{{ profile.totalTanaman }}</span>
-          <span class="stat-label">Tanaman</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-value">{{ profile.totalPanen }}</span>
-          <span class="stat-label">Panen</span>
+        <div class="profile-badges">
+          <span class="badge verified">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            Terverifikasi
+          </span>
+          <span class="badge premium">
+            <ion-icon name="star"></ion-icon>
+            Premium
+          </span>
         </div>
       </div>
     </div>
 
     <!-- ===== INFO DETAIL ===== -->
     <div class="info-section">
-      <h3 class="section-title">Informasi Pribadi</h3>
+      <div class="section-header">
+        <h3 class="section-title">
+          <ion-icon name="person-outline"></ion-icon>
+          Informasi Pribadi
+        </h3>
+        <ion-button fill="clear" class="edit-all-btn" (click)="editProfile()">
+          <ion-icon name="create-outline"></ion-icon>
+          Edit
+        </ion-button>
+      </div>
       
       <div class="info-card">
-        <div class="info-item" *ngFor="let info of personalInfo">
-          <div class="info-icon">
+        <div class="info-item" *ngFor="let info of personalInfo; let i = index">
+          <div class="info-icon" [style.background]="getIconColor(i)">
             <ion-icon [name]="info.icon"></ion-icon>
           </div>
           <div class="info-content">
             <span class="info-label">{{ info.label }}</span>
             <span class="info-value">{{ info.value }}</span>
           </div>
-          <ion-icon name="chevron-forward-outline" class="info-arrow"></ion-icon>
+          <ion-icon name="chevron-forward-outline" class="info-arrow" (click)="editField(info)"></ion-icon>
         </div>
       </div>
     </div>
 
     <!-- ===== PENGATURAN ===== -->
-    <div class="info-section">
-      <h3 class="section-title">Pengaturan</h3>
+    <div class="settings-section">
+      <div class="section-header">
+        <h3 class="section-title">
+          <ion-icon name="settings-outline"></ion-icon>
+          Pengaturan
+        </h3>
+      </div>
       
-      <div class="info-card">
-        <div class="info-item" *ngFor="let setting of settings" (click)="setting.action()">
-          <div class="info-icon" [style.background]="setting.color">
+      <div class="settings-card">
+        <div class="setting-item" *ngFor="let setting of settings" (click)="setting.action()">
+          <div class="setting-icon" [style.background]="setting.color">
             <ion-icon [name]="setting.icon"></ion-icon>
           </div>
-          <div class="info-content">
-            <span class="info-label">{{ setting.label }}</span>
-            <span class="info-value" *ngIf="setting.value">{{ setting.value }}</span>
+          <div class="setting-content">
+            <span class="setting-label">{{ setting.label }}</span>
+            <span class="setting-value" *ngIf="setting.value">{{ setting.value }}</span>
           </div>
-          <ion-icon name="chevron-forward-outline" class="info-arrow"></ion-icon>
+          <div class="setting-toggle" *ngIf="setting.toggle">
+            <ion-toggle [(ngModel)]="setting.isActive" (ionChange)="setting.action()" mode="ios"></ion-toggle>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="setting-arrow" *ngIf="!setting.toggle"></ion-icon>
         </div>
       </div>
     </div>
@@ -92,6 +113,12 @@
         <ion-icon slot="start" name="log-out-outline"></ion-icon>
         Keluar
       </ion-button>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="profile-footer">
+      <span class="footer-text">© 2026 Petani App</span>
+      <span class="footer-version">v1.0.0</span>
     </div>
   </div>
 </ion-content>

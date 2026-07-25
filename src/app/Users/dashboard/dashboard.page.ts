@@ -3,7 +3,7 @@ import { IonicModule, ViewWillEnter } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ApiService } from '../../services/api';
+import { ApiService } from '../../services/api';  // ← PERBAIKI IMPORT
 
 @Component({
   selector: 'app-user-dashboard',
@@ -56,9 +56,8 @@ export class UserDashboardPage implements OnInit, ViewWillEnter {
     this.loadDashboardData();
   }
 
-  // 🔥 PERBAIKI INI - Reset activeMenu ke dashboard
+  // 🔥 Reset activeMenu ke dashboard
   ionViewWillEnter() {
-    // Reset active menu ke dashboard setiap kali halaman ditampilkan
     this.activeMenu = 'dashboard';
   }
 
@@ -170,6 +169,8 @@ export class UserDashboardPage implements OnInit, ViewWillEnter {
       this.router.navigate(['/user-gaji']);
     } else if (menu === 'lahan') {
       this.router.navigate(['/user-lahan']);
+    } else if (menu === 'konsumen') {  // 🔥 TAMBAHKAN INI
+      this.router.navigate(['/user-konsumen']);
     } else if (menu === 'berita') {
       this.router.navigate(['/user-berita']);
     } else if (menu === 'notifikasi') {
@@ -186,6 +187,7 @@ export class UserDashboardPage implements OnInit, ViewWillEnter {
       absensi: 'Absensi',
       gaji: 'Gaji',
       lahan: 'Lahan',
+      konsumen: 'Konsumen',  // 🔥 TAMBAHKAN INI
       berita: 'Berita',
       notifikasi: 'Notifikasi',
       pengaturan: 'Pengaturan'
@@ -199,7 +201,8 @@ export class UserDashboardPage implements OnInit, ViewWillEnter {
       profil: 'person-outline',
       absensi: 'calendar-outline',
       gaji: 'cash-outline',
-      lahan: 'leaf-outline',
+      lahan: 'map-outline',  // 🔥 PERBAIKI: map-outline
+      konsumen: 'people-outline',  // 🔥 TAMBAHKAN INI
       berita: 'newspaper-outline',
       notifikasi: 'notifications-outline',
       pengaturan: 'settings-outline'
