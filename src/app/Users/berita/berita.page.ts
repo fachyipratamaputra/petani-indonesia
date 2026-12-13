@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -45,7 +46,7 @@ export class BeritaUsersPage implements OnInit {
   @ViewChild('fileInput') fileInput!: ElementRef;
 
   // ===== API URL =====
-  apiBaseUrl: string = 'http://localhost:3000';
+  apiBaseUrl: string = environment.backendUrl;
 
   constructor(
     private router: Router,

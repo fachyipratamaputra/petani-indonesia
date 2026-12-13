@@ -3,7 +3,12 @@ const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
 
-const dir = path.join(__dirname, '..', '..', 'uploads');
+const os = require('os');
+
+// Di Vercel hanya /tmp yang boleh ditulis (dan sifatnya sementara)
+const dir = process.env.VERCEL
+  ? os.tmpdir()
+  : path.join(__dirname, '..', '..', 'uploads');
 fs.mkdirSync(dir, { recursive: true });
 
 const storage = multer.diskStorage({

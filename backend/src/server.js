@@ -87,14 +87,19 @@ app.use((err, req, res, next) => {
 });
 
 // ---------- Start ----------
-app.listen(PORT, async () => {
-  console.log(`\n🚀 Server berjalan di http://localhost:${PORT}`);
-  if (!process.env.JWT_SECRET) console.warn('⚠️  JWT_SECRET belum diisi di .env — pakai secret bawaan (TIDAK AMAN untuk production).');
-  try {
-    const r = await query('SELECT current_database() AS db');
-    console.log(`✅ Terhubung ke PostgreSQL (database: ${r.rows[0].db})`);
-  } catch (err) {
-    console.error('❌ Gagal terhubung ke PostgreSQL:', err.message);
-    console.error('   Periksa DB_HOST / DB_USER / DB_PASSWORD / DB_NAME di file .env, lalu jalankan: npm run db:init');
-  }
-});
+// Di Vercel, server TIDAK boleh listen sendiri. Vercel yang memanggil `app`.
+if (!process.env.VERCEL) {
+  app.listen(PORT, async () => {
+    console.log(`\n🚀 Server berjalan di http://localhost:${PORT}`);
+    if (!process.env.JWT_SECRET) console.warn('⚠️  JWT_SECRET belum diisi di .env — pakai secret bawaan (TIDAK AMAN untuk production).');
+    try {
+      const r = await query('SELECT current_database() AS db');
+      console.log(`✅ Terhubung ke PostgreSQL (database: ${r.rows[0].db})`);
+    } catch (err) {
+      console.error('❌ Gagal terhubung ke PostgreSQL:', err.message);
+    }
+  });
+}
+
+// Wajib: Vercel mengimpor `app` ini sebagai handler
+module.exports = app;

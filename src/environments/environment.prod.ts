@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
+  backendUrl: 'https://petani-backend.vercel.app',
   firebaseConfig: {
     apiKey: "YOUR_API_KEY",
     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",

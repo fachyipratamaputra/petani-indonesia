@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
@@ -42,7 +43,7 @@ export class GajiUsersPage implements OnInit {
   rowsPerPage: number = 10;
   totalData: number = 0;
 
-  apiBaseUrl: string = 'http://localhost:3000'; // 🔥 dipakai untuk render gambar bukti transfer
+  apiBaseUrl: string = environment.backendUrl; // 🔥 dipakai untuk render gambar bukti transfer
 
   // 🔥 Mapping nama bulan Indonesia -> index bulan (dipakai untuk parsing "periode",
   // karena kolom `periode` di backend disimpan sebagai teks, misal "Juli 2026",

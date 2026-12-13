@@ -50,9 +50,9 @@
           <div 
             class="notifikasi-gambar" 
             *ngIf="item.gambar"
-            (click)="openImagePreview('http://localhost:3000/uploads/notifikasi/' + item.gambar)"
+            (click)="openImagePreview(apiBaseUrl + item.gambar)"
           >
-            <img [src]="'http://localhost:3000/uploads/notifikasi/' + item.gambar" alt="Gambar">
+            <img [src]="apiBaseUrl + item.gambar" alt="Gambar">
             <div class="gambar-zoom-hint">
               <ion-icon name="expand-outline"></ion-icon>
               <span>Klik untuk perbesar</span>
@@ -139,9 +139,9 @@
           <div 
             class="preview-gambar" 
             *ngIf="selectedNotifikasi.gambar"
-            (click)="openImagePreview('http://localhost:3000/uploads/notifikasi/' + selectedNotifikasi.gambar)"
+            (click)="openImagePreview(apiBaseUrl + selectedNotifikasi.gambar)"
           >
-            <img [src]="'http://localhost:3000/uploads/notifikasi/' + selectedNotifikasi.gambar" alt="Preview">
+            <img [src]="apiBaseUrl + selectedNotifikasi.gambar" alt="Preview">
             <div class="gambar-zoom-hint">
               <ion-icon name="expand-outline"></ion-icon>
               <span>Klik untuk perbesar</span>
@@ -193,9 +193,9 @@
           <div 
             class="preview-gambar" 
             *ngIf="selectedNotifikasi.gambar"
-            (click)="openImagePreview('http://localhost:3000/uploads/notifikasi/' + selectedNotifikasi.gambar)"
+            (click)="openImagePreview(apiBaseUrl + selectedNotifikasi.gambar)"
           >
-            <img [src]="'http://localhost:3000/uploads/notifikasi/' + selectedNotifikasi.gambar" alt="Preview">
+            <img [src]="apiBaseUrl + selectedNotifikasi.gambar" alt="Preview">
             <div class="gambar-zoom-hint">
               <ion-icon name="expand-outline"></ion-icon>
               <span>Klik untuk perbesar</span>

@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
@@ -66,7 +67,7 @@ export class PembayaranPage implements OnInit {
   previewBuktiUrl: string | null = null;
 
   // ===== API URL =====
-  apiBaseUrl: string = 'http://localhost:3000';
+  apiBaseUrl: string = environment.backendUrl;
 
   // ===== WARNING =====
   showWarning: boolean = false;

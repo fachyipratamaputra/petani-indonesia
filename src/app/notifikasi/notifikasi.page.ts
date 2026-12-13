@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
@@ -31,7 +32,7 @@ export class NotifikasiAdminPage implements OnInit {
   previewImageUrl: string | null = null;
 
   // 🔥 API Base URL untuk gambar
-  apiBaseUrl: string = 'http://localhost:3000';
+  apiBaseUrl: string = environment.backendUrl;
 
   constructor(
     private router: Router,

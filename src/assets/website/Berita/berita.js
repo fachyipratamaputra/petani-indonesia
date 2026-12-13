@@ -1,8 +1,8 @@
 // ============================================
 // 🔥 KONFIGURASI API
 // ============================================
-const API_BASE = 'http://localhost:3000/api';
-const API_ROOT = 'http://localhost:3000';
+const API_BASE = (location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://petani-backend.vercel.app') + '/api';
+const API_ROOT = (location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://petani-backend.vercel.app');
 const PLACEHOLDER_IMAGE = 'https://placehold.co/600x400/e8f5e9/2e7d32?text=Petani+Indonesia';
 
 // ============================================

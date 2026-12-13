@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
@@ -55,7 +56,7 @@ export class KonsumenUsersPage implements OnInit {
   };
 
   // ===== API URL =====
-  apiBaseUrl: string = 'http://localhost:3000';
+  apiBaseUrl: string = environment.backendUrl;
 
   constructor(
     private router: Router,
