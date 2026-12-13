@@ -168,7 +168,6 @@ export class ApiService {
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${this.getToken()}`
     });
-    // Jangan set Content-Type, biar browser yang set multipart/form-data
     return this.http.put(`${this.baseUrl}/pembayaran/${id}`, data, { headers });
   }
 
@@ -350,7 +349,70 @@ export class ApiService {
   deleteLahan(id: number): Observable<any> {
     return this.http.delete(`${this.baseUrl}/lahan/${id}`, { headers: this.getHeaders() });
   }
-  
+
+  // ==========================================
+  // 🌱 TANAMAN
+  // ==========================================
+  getTanaman(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/tanaman`, { headers: this.getHeaders() });
+  }
+
+  getTanamanById(id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/tanaman/${id}`, { headers: this.getHeaders() });
+  }
+
+  getTanamanByLahan(lahan_id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/tanaman/lahan/${lahan_id}`, { headers: this.getHeaders() });
+  }
+
+  createTanaman(data: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/tanaman`, data, { headers: this.getHeaders() });
+  }
+
+  updateTanaman(id: number, data: any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/tanaman/${id}`, data, { headers: this.getHeaders() });
+  }
+
+  deleteTanaman(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/tanaman/${id}`, { headers: this.getHeaders() });
+  }
+
+  // ==========================================
+  // 🌾 PANEN
+  // 🔥 FIX: method ini belum ada sebelumnya, menyebabkan error compile
+  // "Property 'getPanen' does not exist on type 'ApiService'" dkk
+  // di panen.page.ts. Ditambahkan mengikuti pola CRUD Lahan/Tanaman di atas.
+  // ==========================================
+  getPanen(status?: string, idTanaman?: string | number): Observable<any> {
+    let url = `${this.baseUrl}/panen`;
+    const params = [];
+    if (status && status !== 'semua') {
+      params.push(`status=${encodeURIComponent(status)}`);
+    }
+    if (idTanaman && idTanaman !== 'semua') {
+      params.push(`id_tanaman=${encodeURIComponent(idTanaman)}`);
+    }
+    if (params.length) {
+      url += `?${params.join('&')}`;
+    }
+    return this.http.get(url, { headers: this.getHeaders() });
+  }
+
+  getPanenById(id: number): Observable<any> {
+    return this.http.get(`${this.baseUrl}/panen/${id}`, { headers: this.getHeaders() });
+  }
+
+  createPanen(data: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/panen`, data, { headers: this.getHeaders() });
+  }
+
+  updatePanen(id: number, data: any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/panen/${id}`, data, { headers: this.getHeaders() });
+  }
+
+  deletePanen(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/panen/${id}`, { headers: this.getHeaders() });
+  }
 
   // ==========================================
   // 🛒 KONSUMEN

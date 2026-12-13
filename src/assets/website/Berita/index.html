@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petani Indonesia - Berita & Galeri</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Berita dan galeri kegiatan Petani Indonesia" />
+    <meta name="keywords" content="berita, galeri, kegiatan, petani, foto, video" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/icons/favicon.ico" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../global.css" />
+    <link rel="stylesheet" href="../Berita/berita.css" />
+</head>
+<body>
+
+    <!-- ==========================================
+    TOP BANNER (Seperti Kementerian Pertanian)
+    ========================================== -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="banner-left">
+                <span class="badge"><i class="fas fa-clock"></i> Layanan Aktif</span>
+                <span>Walaupun tiap Jumat WFH, Layanan Informasi Publik tetap <strong style="color: var(--gold);">BUKA!</strong></span>
+            </div>
+            <div class="banner-right">
+                <span class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <a href="https://ppid.pertanian.go.id" target="_blank">ppid.pertanian.go.id</a>
+                </span>
+                <span class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/6285179657867">0851-7965-7867</a>
+                </span>
+                <span class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:layanan-ip@pertanian.go.id">layanan-ip@pertanian.go.id</a>
+                </span>
+                <span class="info-item">
+                    <i class="fas fa-clock"></i>
+                    09.00 - 15.00 WIB
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+    NAVBAR
+    ========================================== -->
+    <nav class="navbar-main navbar navbar-expand-lg" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../dokumentasi/foto/logo petani.png" alt="Logo" />
+                Petani<span>Indonesia</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Tentang kami/index.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Programs/index.html">Program</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Komunitas/index.html">Komunitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Partners/index.html">Mitra</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Kontak/index.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="http://localhost:8100/login" class="btn-nav-join">
+                            <i class="fas fa-user-plus"></i> Gabung
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+    PAGE HEADER
+    ========================================== -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="../index.html">Beranda</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Berita & Galeri</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">Berita & <span>Galeri</span></h1>
+                    <p class="page-subtitle">
+                        Informasi terbaru dan dokumentasi kegiatan Petani Indonesia
+                        dalam mewujudkan kedaulatan pangan.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-end" data-aos="fade-left">
+                    <div class="header-stats">
+                        <div class="hs-item">
+                            <span class="hs-number">50+</span>
+                            <span class="hs-label">Berita</span>
+                        </div>
+                        <div class="hs-item">
+                            <span class="hs-number">200+</span>
+                            <span class="hs-label">Foto</span>
+                        </div>
+                        <div class="hs-item">
+                            <span class="hs-number">30+</span>
+                            <span class="hs-label">Video</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    NAVIGATION TABS
+    ========================================== -->
+    <section class="news-nav-section">
+        <div class="container">
+            <div class="news-tabs-wrapper" data-aos="fade-up">
+                <ul class="news-tabs" id="newsTabs">
+                    <li class="tab-item active" data-tab="berita">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Berita</span>
+                    </li>
+                    <li class="tab-item" data-tab="galeri">
+                        <i class="fas fa-images"></i>
+                        <span>Galeri</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    CONTENT
+    ========================================== -->
+    <section class="news-content-section">
+        <div class="container">
+
+            <!-- ==========================================
+            TAB 1: BERITA
+            ========================================== -->
+            <div class="news-tab-content active" id="tab-berita">
+                <!-- Featured News -->
+                <div class="featured-news" data-aos="fade-up">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="featured-news-card">
+                                <div class="featured-news-image">
+                                    <img src="https://picsum.photos/seed/featured/800/500" alt="Featured News" />
+                                    <span class="featured-badge">Featured</span>
+                                </div>
+                                <div class="featured-news-body">
+                                    <span class="news-category">Politik</span>
+                                    <h3><a href="berita/detail.html">Menuju Kedaulatan Ekonomi Desa: Akankah KDMP Menguatkan Desa?</a></h3>
+                                    <p>Analisis mendalam tentang kebijakan KDMP dan dampaknya terhadap kedaulatan ekonomi desa di Indonesia...</p>
+                                    <div class="news-meta">
+                                        <span><i class="far fa-calendar-alt"></i> 18 Juli 2026</span>
+                                        <span><i class="far fa-eye"></i> 1.247</span>
+                                        <span><i class="far fa-comment"></i> 45</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="featured-news-card">
+                                <div class="featured-news-image">
+                                    <img src="https://picsum.photos/seed/featured2/800/500" alt="Featured News" />
+                                    <span class="featured-badge">Populer</span>
+                                </div>
+                                <div class="featured-news-body">
+                                    <span class="news-category">Ekonomi</span>
+                                    <h3><a href="berita/detail.html">Saatnya Rakyat Kawal Keamanan Pangan dan Gizi Nasional</a></h3>
+                                    <p>Peran masyarakat dalam mengawal program keamanan pangan dan gizi nasional untuk kesejahteraan bersama...</p>
+                                    <div class="news-meta">
+                                        <span><i class="far fa-calendar-alt"></i> 17 Juli 2026</span>
+                                        <span><i class="far fa-eye"></i> 892</span>
+                                        <span><i class="far fa-comment"></i> 32</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="news-filter" data-aos="fade-up">
+                    <span class="filter-label"><i class="fas fa-filter"></i> Kategori:</span>
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="politik">Politik</button>
+                    <button class="filter-btn" data-filter="ekonomi">Ekonomi</button>
+                    <button class="filter-btn" data-filter="teknologi">Teknologi</button>
+                    <button class="filter-btn" data-filter="sosial">Sosial</button>
+                    <button class="filter-btn" data-filter="lingkungan">Lingkungan</button>
+                </div>
+
+                <!-- News Grid -->
+                <div class="news-grid" id="newsGrid">
+                    <div class="news-card-item" data-category="politik">
+                        <div class="news-card-image">
+                            <img src="https://picsum.photos/seed/news1/600/400" alt="Berita" />
+                        </div>
+                        <div class="news-card-body">
+                            <span class="news-category">Politik</span>
+                            <h5><a href="berita/detail.html">Kebijakan Baru untuk Petani di 2026</a></h5>
+                            <p>Pemerintah mengeluarkan kebijakan baru yang mendukung kesejahteraan petani...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar-alt"></i> 16 Juli 2026</span>
+                                <span><i class="far fa-eye"></i> 567</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card-item" data-category="ekonomi">
+                        <div class="news-card-image">
+                            <img src="https://picsum.photos/seed/news2/600/400" alt="Berita" />
+                        </div>
+                        <div class="news-card-body">
+                            <span class="news-category">Ekonomi</span>
+                            <h5><a href="berita/detail.html">Harga Komoditas Pertanian Stabil</a></h5>
+                            <p>Harga komoditas pertanian utama menunjukkan stabilitas di pasar domestik...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar-alt"></i> 15 Juli 2026</span>
+                                <span><i class="far fa-eye"></i> 432</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card-item" data-category="teknologi">
+                        <div class="news-card-image">
+                            <img src="https://picsum.photos/seed/news3/600/400" alt="Berita" />
+                        </div>
+                        <div class="news-card-body">
+                            <span class="news-category">Teknologi</span>
+                            <h5><a href="berita/detail.html">Inovasi Pertanian 4.0 di Indonesia</a></h5>
+                            <p>Pemanfaatan teknologi digital untuk meningkatkan produktivitas petani...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar-alt"></i> 14 Juli 2026</span>
+                                <span><i class="far fa-eye"></i> 789</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card-item" data-category="sosial">
+                        <div class="news-card-image">
+                            <img src="https://picsum.photos/seed/news4/600/400" alt="Berita" />
+                        </div>
+                        <div class="news-card-body">
+                            <span class="news-category">Sosial</span>
+                            <h5><a href="berita/detail.html">Petani Perempuan: Pilar Ketahanan Pangan</a></h5>
+                            <p>Peran penting perempuan dalam menjaga ketahanan pangan keluarga...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar-alt"></i> 13 Juli 2026</span>
+                                <span><i class="far fa-eye"></i> 345</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card-item" data-category="lingkungan">
+                        <div class="news-card-image">
+                            <img src="https://picsum.photos/seed/news5/600/400" alt="Berita" />
+                        </div>
+                        <div class="news-card-body">
+                            <span class="news-category">Lingkungan</span>
+                            <h5><a href="berita/detail.html">Pertanian Berkelanjutan untuk Masa Depan</a></h5>
+                            <p>Praktik pertanian ramah lingkungan yang menjaga kelestarian alam...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar-alt"></i> 12 Juli 2026</span>
+                                <span><i class="far fa-eye"></i> 234</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card-item" data-category="politik">
+                        <div class="news-card-image">
+                            <img src="https://picsum.photos/seed/news6/600/400" alt="Berita" />
+                        </div>
+                        <div class="news-card-body">
+                            <span class="news-category">Politik</span>
+                            <h5><a href="berita/detail.html">Rapat Kerja Nasional Petani 2026</a></h5>
+                            <p>Rakernas petani membahas arah kebijakan pertanian ke depan...</p>
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar-alt"></i> 11 Juli 2026</span>
+                                <span><i class="far fa-eye"></i> 567</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="news-pagination" data-aos="fade-up">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            TAB 2: GALERI
+            ========================================== -->
+            <div class="news-tab-content" id="tab-galeri">
+                <!-- Filter Galeri -->
+                <div class="gallery-filter" data-aos="fade-up">
+                    <span class="filter-label"><i class="fas fa-filter"></i> Tipe:</span>
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="foto">Foto</button>
+                    <button class="filter-btn" data-filter="video">Video</button>
+                    <button class="filter-btn" data-filter="infografis">Infografis</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item" data-type="foto">
+                        <img src="https://picsum.photos/seed/gal1/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span class="gallery-title">Panen Raya di Desa Sukamakmur</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="foto">
+                        <img src="https://picsum.photos/seed/gal2/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span class="gallery-title">Pelatihan Pertanian Modern</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="video">
+                        <img src="https://picsum.photos/seed/gal3/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-play-circle"></i>
+                            <span class="gallery-title">Dokumentasi Program Pasar Tani</span>
+                            <span class="gallery-video-badge"><i class="fas fa-play"></i> 02:34</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="foto">
+                        <img src="https://picsum.photos/seed/gal4/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span class="gallery-title">Kunjungan ke Lahan Binaan</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="infografis">
+                        <img src="https://picsum.photos/seed/gal5/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-chart-pie"></i>
+                            <span class="gallery-title">Infografis: Dampak Program</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="foto">
+                        <img src="https://picsum.photos/seed/gal6/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span class="gallery-title">Diskusi Kelompok Tani</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="video">
+                        <img src="https://picsum.photos/seed/gal7/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-play-circle"></i>
+                            <span class="gallery-title">Workshop Pertanian 4.0</span>
+                            <span class="gallery-video-badge"><i class="fas fa-play"></i> 05:12</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-type="foto">
+                        <img src="https://picsum.photos/seed/gal8/400/400" alt="Galeri" />
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                            <span class="gallery-title">Acara Panen Bersama</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-4" data-aos="fade-up">
+                    <button class="btn btn-outline-primary load-more-btn">
+                        <i class="fas fa-plus-circle"></i> Muat Lebih Banyak
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+    CTA SECTION
+    ========================================== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Ikuti Perkembangan Petani Indonesia</h2>
+            <p data-aos="fade-up" data-aos-delay="100">
+                Dapatkan berita terbaru dan informasi kegiatan kami dengan bergabung
+                menjadi anggota komunitas Petani Indonesia.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    FOOTER
+    ========================================== -->
+    <footer class="footer-main">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">Petani<span>Indonesia</span></div>
+                    <p style="margin-top: 12px; font-size: 0.9rem; color: rgba(255,255,255,0.6);">
+                        Komunitas petani untuk kedaulatan pangan dan kesejahteraan petani Indonesia.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Tentang</h5>
+                    <ul>
+                        <li><a href="../about/sejarah.html">Sejarah</a></li>
+                        <li><a href="../about/visi-misi.html">Visi & Misi</a></li>
+                        <li><a href="../about/struktur.html">Struktur</a></li>
+                        <li><a href="../about/tim-kami.html">Tim Kami</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Program</h5>
+                    <ul>
+                        <li><a href="../programs/pelatihan.html">Pelatihan</a></li>
+                        <li><a href="../programs/pasar-tani.html">Pasar Tani</a></li>
+                        <li><a href="../programs/pupuk-benih.html">Pupuk & Benih</a></li>
+                        <li><a href="../programs/petani-muda.html">Petani Muda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Lainnya</h5>
+                    <ul>
+                        <li><a href="berita/">Berita</a></li>
+                        <li><a href="galeri/">Galeri</a></li>
+                        <li><a href="../community/">Komunitas</a></li>
+                        <li><a href="../partners/">Mitra</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Kontak</h5>
+                    <ul>
+                        <li><a href="../contact/">Hubungi Kami</a></li>
+                        <li><a href="../contact/faq.html">FAQ</a></li>
+                        <li><a href="../contact/alamat.html">Alamat</a></li>
+                    </ul>
+                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 8px;">
+                        <i class="fas fa-phone"></i> (021) 1234-5678
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Petani Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+    SCRIPTS
+    ========================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="../main.js"></script>
+    <script src="../Berita/berita.js"></script>
+
+</body>
+</html>

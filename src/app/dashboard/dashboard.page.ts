@@ -31,6 +31,13 @@ export class DashboardPage implements OnInit, AfterViewInit {
   pekerjaAktif: number = 0;
   totalKehadiran: number = 0;
   kehadiranHadir: number = 0;
+  // 🔥 FIX: 3 property ini belum ada sebelumnya, padahal sudah dipakai
+  // di dashboard.page.html (baris ~368-380) untuk menghitung persentase
+  // izin/sakit/alpha -> menyebabkan error compile TS2339.
+  kehadiranIzin: number = 0;
+  kehadiranSakit: number = 0;
+  kehadiranAlpha: number = 0;
+
   totalPembayaran: number = 0;
   pembayaranBerhasil: number = 0;
   totalLahan: number = 0;
@@ -156,6 +163,12 @@ export class DashboardPage implements OnInit, AfterViewInit {
 
           this.totalKehadiran = data.total_kehadiran || 0;
           this.kehadiranHadir = data.kehadiran_hadir || 0;
+          // 🔥 FIX: mapping field yang sebelumnya belum dibaca sama sekali,
+          // padahal backend (dashboard.js) sudah mengirimnya untuk setiap
+          // status di array ['hadir','izin','sakit','alpha'].
+          this.kehadiranIzin = data.kehadiran_izin || 0;
+          this.kehadiranSakit = data.kehadiran_sakit || 0;
+          this.kehadiranAlpha = data.kehadiran_alpha || 0;
 
           this.totalPembayaran = data.total_pembayaran || 0;
           this.pembayaranBerhasil = data.pembayaran_berhasil || 0;

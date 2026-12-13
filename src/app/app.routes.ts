@@ -2,9 +2,16 @@ import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  // ===== REDIRECT =====
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-  
+  // ===== HALAMAN WEBSITE (LANDING PAGE) =====
+  {
+    path: '',
+    loadComponent: () => import('./tampilanweb/tampilanweb.page').then(m => m.TampilanwebPage)
+  },
+  {
+    path: 'tampilanweb',
+    loadComponent: () => import('./tampilanweb/tampilanweb.page').then(m => m.TampilanwebPage)
+  },
+
   // ===== AUTH (tanpa guard) =====
   { 
     path: 'login', 
@@ -159,6 +166,6 @@ export const routes: Routes = [
     canActivate: [AuthGuard]
   },
 
-  // ===== WILDCARD (404) =====
-  { path: '**', redirectTo: 'login' }
+  // ===== WILDCARD (404) — HARUS PALING TERAKHIR =====
+  { path: '**', redirectTo: '' }
 ];

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petani Indonesia - Program & Kegiatan</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Program dan kegiatan Petani Indonesia untuk memberdayakan petani" />
+    <meta name="keywords" content="program, kegiatan, pelatihan, pasar tani, pupuk, benih, petani muda" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/icons/favicon.ico" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../global.css" />
+    <link rel="stylesheet" href="../Programs/programs.css" />
+</head>
+<body>
+
+    <!-- ==========================================
+    TOP BANNER (Seperti Kementerian Pertanian)
+    ========================================== -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="banner-left">
+                <span class="badge"><i class="fas fa-clock"></i> Layanan Aktif</span>
+                <span>Walaupun tiap Jumat WFH, Layanan Informasi Publik tetap <strong style="color: var(--gold);">BUKA!</strong></span>
+            </div>
+            <div class="banner-right">
+                <span class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <a href="https://ppid.pertanian.go.id" target="_blank">ppid.pertanian.go.id</a>
+                </span>
+                <span class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/6285179657867">0851-7965-7867</a>
+                </span>
+                <span class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:layanan-ip@pertanian.go.id">layanan-ip@pertanian.go.id</a>
+                </span>
+                <span class="info-item">
+                    <i class="fas fa-clock"></i>
+                    09.00 - 15.00 WIB
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+    NAVBAR
+    ========================================== -->
+    <nav class="navbar-main navbar navbar-expand-lg" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../dokumentasi/foto/logo petani.png" alt="Logo" />
+                Petani<span>Indonesia</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Tentang kami/index.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Program</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Berita/index.html">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Komunitas/index.html">Komunitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Partners/index.html">Mitra</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Kontak/index.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="http://localhost:8100/login" class="btn-nav-join">
+                            <i class="fas fa-user-plus"></i> Gabung
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+    PAGE HEADER (Hero kecil)
+    ========================================== -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="../index.html">Beranda</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Program & Kegiatan</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">Program & <span>Kegiatan</span></h1>
+                    <p class="page-subtitle">
+                        Berbagai program unggulan untuk memberdayakan petani Indonesia,
+                        dari pelatihan hingga akses pasar yang adil.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-end" data-aos="fade-left">
+                    <div class="header-stats">
+                        <div class="hs-item">
+                            <span class="hs-number">10+</span>
+                            <span class="hs-label">Program</span>
+                        </div>
+                        <div class="hs-item">
+                            <span class="hs-number">100+</span>
+                            <span class="hs-label">Kegiatan</span>
+                        </div>
+                        <div class="hs-item">
+                            <span class="hs-number">50+</span>
+                            <span class="hs-label">Desa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    PROGRAM NAVIGATION TABS
+    ========================================== -->
+    <section class="program-nav-section">
+        <div class="container">
+            <div class="program-tabs-wrapper" data-aos="fade-up">
+                <ul class="program-tabs" id="programTabs">
+                    <li class="tab-item active" data-tab="pelatihan">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Pelatihan</span>
+                    </li>
+                    <li class="tab-item" data-tab="pasar-tani">
+                        <i class="fas fa-store"></i>
+                        <span>Pasar Tani</span>
+                    </li>
+                    <li class="tab-item" data-tab="pupuk-benih">
+                        <i class="fas fa-seedling"></i>
+                        <span>Pupuk & Benih</span>
+                    </li>
+                    <li class="tab-item" data-tab="petani-muda">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Petani Muda</span>
+                    </li>
+                    <li class="tab-item" data-tab="kalender">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Kalender</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    PROGRAM CONTENT
+    ========================================== -->
+    <section class="program-content-section">
+        <div class="container">
+
+            <!-- ==========================================
+            TAB 1: PELATIHAN
+            ========================================== -->
+            <div class="program-tab-content active" id="tab-pelatihan">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <img src="../dokumentasi/foto/pelatihan.png" alt="Pelatihan Petani" class="program-feature-image" />
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <span class="tab-badge"><i class="fas fa-chalkboard-teacher"></i> Program</span>
+                        <h2 class="tab-title">Pelatihan <span>Petani</span></h2>
+                        <p class="tab-description">
+                            Program pelatihan intensif untuk meningkatkan kapasitas petani dalam 
+                            budidaya, manajemen usaha tani, dan pemasaran hasil panen.
+                        </p>
+                        
+                        <div class="program-details">
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Budidaya Modern</h5>
+                                    <p>Teknik pertanian modern dan ramah lingkungan</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Manajemen Usaha Tani</h5>
+                                    <p>Pengelolaan keuangan dan bisnis pertanian</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Pemasaran Digital</h5>
+                                    <p>Pemanfaatan teknologi untuk memasarkan hasil panen</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Sertifikasi</h5>
+                                    <p>Pendampingan sertifikasi produk pertanian</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="program-cta">
+                            <a href="pelatihan.html" class="btn btn-primary">
+                                <i class="fas fa-arrow-right"></i> Detail Program
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            TAB 2: PASAR TANI
+            ========================================== -->
+            <div class="program-tab-content" id="tab-pasar-tani">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <img src="../dokumentasi/foto/pasar.png" alt="Pasar Tani" class="program-feature-image" />
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <span class="tab-badge"><i class="fas fa-store"></i> Program</span>
+                        <h2 class="tab-title">Pasar <span>Tani</span></h2>
+                        <p class="tab-description">
+                            Menghubungkan petani langsung dengan pembeli tanpa perantara,
+                            memastikan harga yang adil dan transparan.
+                        </p>
+                        
+                        <div class="program-details">
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Pasar Online</h5>
+                                    <p>Platform digital untuk menjual hasil panen</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Kemitraan Strategis</h5>
+                                    <p>Kerjasama dengan distributor dan industri</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Transparansi Harga</h5>
+                                    <p>Informasi harga pasar terkini</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Logistik</h5>
+                                    <p>Pendampingan distribusi hasil panen</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="program-cta">
+                            <a href="pasar-tani.html" class="btn btn-primary">
+                                <i class="fas fa-arrow-right"></i> Detail Program
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            TAB 3: PUPUK & BENIH
+            ========================================== -->
+            <div class="program-tab-content" id="tab-pupuk-benih">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <img src="../dokumentasi/foto/pupuk.png" alt="Pupuk & Benih" class="program-feature-image" />
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <span class="tab-badge"><i class="fas fa-seedling"></i> Program</span>
+                        <h2 class="tab-title">Pupuk & <span>Benih</span></h2>
+                        <p class="tab-description">
+                            Distribusi pupuk dan benih berkualitas dengan harga terjangkau
+                            untuk mendukung produktivitas pertanian.
+                        </p>
+                        
+                        <div class="program-details">
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Pupuk Organik</h5>
+                                    <p>Pupuk ramah lingkungan untuk pertanian berkelanjutan</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Benih Unggul</h5>
+                                    <p>Benih berkualitas dengan hasil panen maksimal</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Subsidi</h5>
+                                    <p>Program subsidi untuk petani kecil</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Pendampingan</h5>
+                                    <p>Konsultasi penggunaan pupuk dan benih yang tepat</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="program-cta">
+                            <a href="pupuk-benih.html" class="btn btn-primary">
+                                <i class="fas fa-arrow-right"></i> Detail Program
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            TAB 4: PETANI MUDA
+            ========================================== -->
+            <div class="program-tab-content" id="tab-petani-muda">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <img src="../dokumentasi/foto/petani muda.png" alt="Petani Muda" class="program-feature-image" />
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <span class="tab-badge"><i class="fas fa-user-graduate"></i> Program</span>
+                        <h2 class="tab-title">Petani <span>Muda</span></h2>
+                        <p class="tab-description">
+                            Membina dan memberdayakan generasi muda untuk menjadi petani
+                            modern yang inovatif dan berdaya saing.
+                        </p>
+                        
+                        <div class="program-details">
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Magang Pertanian</h5>
+                                    <p>Program magang di lahan pertanian modern</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Startup Agritech</h5>
+                                    <p>Pendampingan startup pertanian berbasis teknologi</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Beasiswa</h5>
+                                    <p>Beasiswa pendidikan pertanian</p>
+                                </div>
+                            </div>
+                            <div class="program-detail-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h5>Networking</h5>
+                                    <p>Koneksi dengan petani sukses dan investor</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="program-cta">
+                            <a href="petani-muda.html" class="btn btn-primary">
+                                <i class="fas fa-arrow-right"></i> Detail Program
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            TAB 5: KALENDER KEGIATAN
+            ========================================== -->
+            <div class="program-tab-content" id="tab-kalender">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="tab-badge"><i class="fas fa-calendar-alt"></i> Jadwal</span>
+                    <h2 class="tab-title">Kalender <span>Kegiatan</span></h2>
+                    <p class="tab-subtitle">Jadwal kegiatan dan acara mendatang Petani Indonesia</p>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="calendar-date">
+                            <span class="calendar-day">25</span>
+                            <span class="calendar-month">Juli</span>
+                            <span class="calendar-year">2026</span>
+                        </div>
+                        <div class="calendar-info">
+                            <h5>Pelatihan Budidaya Padi Organik</h5>
+                            <p><i class="fas fa-map-marker-alt"></i> Desa Sukamakmur, Jawa Barat</p>
+                            <p><i class="fas fa-clock"></i> 08:00 - 16:00 WIB</p>
+                            <span class="calendar-badge">Terbuka untuk Umum</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-item" data-aos="fade-up" data-aos-delay="150">
+                        <div class="calendar-date">
+                            <span class="calendar-day">5</span>
+                            <span class="calendar-month">Agustus</span>
+                            <span class="calendar-year">2026</span>
+                        </div>
+                        <div class="calendar-info">
+                            <h5>Pasar Tani Raya</h5>
+                            <p><i class="fas fa-map-marker-alt"></i> Lapangan Merdeka, Jakarta</p>
+                            <p><i class="fas fa-clock"></i> 07:00 - 17:00 WIB</p>
+                            <span class="calendar-badge">Acara Tahunan</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="calendar-date">
+                            <span class="calendar-day">15</span>
+                            <span class="calendar-month">Agustus</span>
+                            <span class="calendar-year">2026</span>
+                        </div>
+                        <div class="calendar-info">
+                            <h5>Workshop Pertanian 4.0</h5>
+                            <p><i class="fas fa-map-marker-alt"></i> Universitas Gadjah Mada</p>
+                            <p><i class="fas fa-clock"></i> 09:00 - 17:00 WIB</p>
+                            <span class="calendar-badge">Terbuka untuk Umum</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-item" data-aos="fade-up" data-aos-delay="250">
+                        <div class="calendar-date">
+                            <span class="calendar-day">28</span>
+                            <span class="calendar-month">Agustus</span>
+                            <span class="calendar-year">2026</span>
+                        </div>
+                        <div class="calendar-info">
+                            <h5>Kunjungan Lapangan ke Lahan Binaan</h5>
+                            <p><i class="fas fa-map-marker-alt"></i> Desa Binaan, Jawa Tengah</p>
+                            <p><i class="fas fa-clock"></i> 06:00 - 18:00 WIB</p>
+                            <span class="calendar-badge">Khusus Anggota</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="calendar-date">
+                            <span class="calendar-day">10</span>
+                            <span class="calendar-month">September</span>
+                            <span class="calendar-year">2026</span>
+                        </div>
+                        <div class="calendar-info">
+                            <h5>Seminar Nasional Kedaulatan Pangan</h5>
+                            <p><i class="fas fa-map-marker-alt"></i> Hotel Indonesia, Jakarta</p>
+                            <p><i class="fas fa-clock"></i> 08:00 - 16:00 WIB</p>
+                            <span class="calendar-badge">Terbuka untuk Umum</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-item" data-aos="fade-up" data-aos-delay="350">
+                        <div class="calendar-date">
+                            <span class="calendar-day">25</span>
+                            <span class="calendar-month">September</span>
+                            <span class="calendar-year">2026</span>
+                        </div>
+                        <div class="calendar-info">
+                            <h5>Panen Raya Bersama Petani</h5>
+                            <p><i class="fas fa-map-marker-alt"></i> Desa Mekarjaya, Jawa Barat</p>
+                            <p><i class="fas fa-clock"></i> 06:00 - 12:00 WIB</p>
+                            <span class="calendar-badge">Khusus Anggota</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+    STATISTIK PROGRAM
+    ========================================== -->
+    <section class="program-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-users"></i>
+                    <span class="stats-number" data-count="1200">0</span>
+                    <span class="stats-label">Petani Terlatih</span>
+                </div>
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="150">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span class="stats-number" data-count="500">0</span>
+                    <span class="stats-label">Juta Rupiah Omset</span>
+                </div>
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-tractor"></i>
+                    <span class="stats-number" data-count="50">0</span>
+                    <span class="stats-label">Desa Binaan</span>
+                </div>
+                <div class="stats-item" data-aos="zoom-in" data-aos-delay="250">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span class="stats-number" data-count="100">0</span>
+                    <span class="stats-label">Kegiatan Pelatihan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    CTA SECTION
+    ========================================== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Bergabung dengan Program Kami</h2>
+            <p data-aos="fade-up" data-aos-delay="100">
+                Daftarkan diri Anda dan menjadi bagian dari perubahan untuk
+                kesejahteraan petani Indonesia.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    FOOTER
+    ========================================== -->
+    <footer class="footer-main">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">Petani<span>Indonesia</span></div>
+                    <p style="margin-top: 12px; font-size: 0.9rem; color: rgba(255,255,255,0.6);">
+                        Komunitas petani untuk kedaulatan pangan dan kesejahteraan petani Indonesia.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Tentang</h5>
+                    <ul>
+                        <li><a href="../Tentang kami/index.html">Sejarah</a></li>
+                        <li><a href="../Tentang kami/visi-misi.html">Visi & Misi</a></li>
+                        <li><a href="../Tentang kami/struktur.html">Struktur</a></li>
+                        <li><a href="../Tentang kami/tim-kami.html">Tim Kami</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Program</h5>
+                    <ul>
+                        <li><a href="pelatihan.html">Pelatihan</a></li>
+                        <li><a href="pasar-tani.html">Pasar Tani</a></li>
+                        <li><a href="pupuk-benih.html">Pupuk & Benih</a></li>
+                        <li><a href="petani-muda.html">Petani Muda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Lainnya</h5>
+                    <ul>
+                        <li><a href="../news-gallery/berita/">Berita</a></li>
+                        <li><a href="../news-gallery/galeri/">Galeri</a></li>
+                        <li><a href="../community/">Komunitas</a></li>
+                        <li><a href="../partners/">Mitra</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Kontak</h5>
+                    <ul>
+                        <li><a href="../contact/">Hubungi Kami</a></li>
+                        <li><a href="../contact/faq.html">FAQ</a></li>
+                        <li><a href="../contact/alamat.html">Alamat</a></li>
+                    </ul>
+                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 8px;">
+                        <i class="fas fa-phone"></i> (021) 1234-5678
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Petani Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+    SCRIPTS
+    ========================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="../main.js"></script>
+    <script src="../programs/programs.js"></script>
+
+</body>
+</html>

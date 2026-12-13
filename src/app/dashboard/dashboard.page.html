@@ -24,7 +24,7 @@
           <div class="online-status"></div>
         </div>
         <div class="sidebar-user-info">
-          <h4 class="sidebar-username">{{ user.nama || 'Petani Indonesia' }}</h4>
+          <h4 class="sidebar-username">{{ user.nama || '-' }}</h4>
           <p class="sidebar-userrole">🌾 {{ user.role === 'admin' ? 'Administrator' : 'Petani Profesional' }}</p>
         </div>
       </div>
@@ -62,25 +62,21 @@
           <div class="menu-icon-wrapper"><ion-icon name="people-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Pekerja</span>
         </div>
-        <!-- Menu Laporan (Admin) -->
         <div class="menu-item" [class.active]="activeMenu === 'laporan'" (click)="goToLaporan()">
           <div class="menu-icon-wrapper"><ion-icon name="bar-chart-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Laporan</span>
         </div>
         <div class="menu-label">KONTEN</div>
-        <!-- 🔥 MENU BERITA -->
         <div class="menu-item" [class.active]="activeMenu === 'berita'" (click)="goToBerita()">
           <div class="menu-icon-wrapper"><ion-icon name="newspaper-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Berita</span>
         </div>
 
-        <!-- 🔥 MENU KATEGORI (BARU) -->
         <div class="menu-item" [class.active]="activeMenu === 'kategori'" (click)="goToKategori()">
           <div class="menu-icon-wrapper"><ion-icon name="pricetags-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Kategori</span>
         </div>
 
-        <!-- Menu Notifikasi -->
         <div class="menu-item" [class.active]="activeMenu === 'notifikasi'" (click)="goToNotifikasi()">
           <div class="menu-icon-wrapper"><ion-icon name="notifications-outline" class="menu-icon"></ion-icon></div>
           <span class="menu-text">Notifikasi</span>
@@ -133,9 +129,10 @@
             <input type="text" placeholder="Cari..." class="search-input">
           </div>
           <div class="notification-wrapper">
-            <ion-button class="notification-btn" fill="clear">
+            <ion-button class="notification-btn" fill="clear" (click)="goToNotifikasi()">
               <ion-icon name="notifications-outline"></ion-icon>
-              <span class="notification-badge">3</span>
+              <!-- 🔥 FIX: sebelumnya badge "3" statis/karangan, sekarang pakai pendingCount asli -->
+              <span class="notification-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
             </ion-button>
           </div>
           <div class="header-avatar" (click)="goToProfile()">
@@ -162,7 +159,7 @@
             <div class="greeting-content">
               <div class="greeting-icon">🌅</div>
               <div class="greeting-text">
-                <h2>Selamat Pagi, <span class="highlight">{{ user.nama || 'Petani' }}</span>!</h2>
+                <h2>Selamat Datang, <span class="highlight">{{ user.nama || '-' }}</span>!</h2>
                 <p>Semoga hari ini penuh berkah dalam bertani</p>
               </div>
             </div>
@@ -173,12 +170,13 @@
           </div>
 
           <!-- ===== STATS GRID 3 KOLOM ===== -->
+          <!-- 🔥 FIX: badge persentase (12%, 8%, 15%, dst) DIHAPUS —
+               itu angka karangan tanpa data tren historis yang nyata -->
           <div class="stats-grid">
             <!-- Total Pekerja -->
             <div class="stat-card" (click)="goToPekerja()">
               <div class="stat-card-top">
                 <div class="stat-icon green"><ion-icon name="people-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>12%</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">{{ totalPekerja }}</h3>
@@ -186,7 +184,7 @@
               </div>
               <div class="stat-footer">
                 <span class="stat-sub">{{ pekerjaAktif }} Aktif</span>
-                <div class="stat-progress-bar"><div class="stat-progress-fill" [style.width.%]="(pekerjaAktif/totalPekerja)*100"></div></div>
+                <div class="stat-progress-bar"><div class="stat-progress-fill" [style.width.%]="totalPekerja > 0 ? (pekerjaAktif/totalPekerja)*100 : 0"></div></div>
               </div>
             </div>
 
@@ -194,7 +192,6 @@
             <div class="stat-card" (click)="goToKehadiran()">
               <div class="stat-card-top">
                 <div class="stat-icon blue"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>8%</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">{{ totalKehadiran }}</h3>
@@ -210,7 +207,6 @@
             <div class="stat-card" (click)="goToPanen()">
               <div class="stat-card-top">
                 <div class="stat-icon orange"><ion-icon name="checkmark-done-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>8%</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">{{ totalPanen }}</h3>
@@ -218,7 +214,6 @@
               </div>
               <div class="stat-footer">
                 <span class="stat-sub">{{ totalProduksiPanen }} Kg</span>
-                <div class="stat-progress-bar"><div class="stat-progress-fill" style="width:100%"></div></div>
               </div>
             </div>
 
@@ -226,7 +221,6 @@
             <div class="stat-card" (click)="goToPembayaran()">
               <div class="stat-card-top">
                 <div class="stat-icon purple"><ion-icon name="cash-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>15%</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">Rp {{ (totalPembayaran / 1000000).toFixed(1) }}Jt</h3>
@@ -242,7 +236,6 @@
             <div class="stat-card" (click)="goToLahan()">
               <div class="stat-card-top">
                 <div class="stat-icon teal"><ion-icon name="map-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>{{ totalLahan }}</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">{{ totalLahan }}</h3>
@@ -250,7 +243,6 @@
               </div>
               <div class="stat-footer">
                 <span class="stat-sub">{{ totalLuasLahan }} Ha</span>
-                <div class="stat-progress-bar"><div class="stat-progress-fill" style="width:100%"></div></div>
               </div>
             </div>
 
@@ -258,7 +250,6 @@
             <div class="stat-card" (click)="goToTanaman()">
               <div class="stat-card-top">
                 <div class="stat-icon green-dark"><ion-icon name="leaf-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="arrow-up-outline"></ion-icon>{{ totalTanaman }}</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">{{ totalTanaman }}</h3>
@@ -266,7 +257,6 @@
               </div>
               <div class="stat-footer">
                 <span class="stat-sub">{{ tanamanAktif }} Aktif</span>
-                <div class="stat-progress-bar"><div class="stat-progress-fill" style="width:100%"></div></div>
               </div>
             </div>
 
@@ -274,15 +264,13 @@
             <div class="stat-card" (click)="goToProfile()">
               <div class="stat-card-top">
                 <div class="stat-icon pink"><ion-icon name="star-outline"></ion-icon></div>
-                <div class="stat-change positive"><ion-icon name="star-outline"></ion-icon>4.8</div>
               </div>
               <div class="stat-info">
                 <h3 class="stat-value">{{ user.role === 'admin' ? 'Admin' : 'Petani' }}</h3>
                 <p class="stat-label">Role Anda</p>
               </div>
               <div class="stat-footer">
-                <span class="stat-sub">{{ user.nama || 'Petani' }}</span>
-                <div class="stat-progress-bar"><div class="stat-progress-fill" style="width:100%"></div></div>
+                <span class="stat-sub">{{ user.nama || '-' }}</span>
               </div>
             </div>
 
@@ -296,7 +284,6 @@
                   <h4 class="card-title">📈 Grafik Panen</h4>
                   <p class="card-subtitle">6 bulan terakhir</p>
                 </div>
-                <ion-button fill="clear" size="small"><ion-icon name="more-horizontal-outline"></ion-icon></ion-button>
               </div>
               <div class="chart-container"><canvas #panenChart></canvas></div>
             </div>
@@ -304,9 +291,8 @@
             <div class="activity-card">
               <div class="card-header">
                 <h4 class="card-title">🕐 Aktivitas Terbaru</h4>
-                <ion-button fill="clear" size="small" class="view-all">Lihat Semua <ion-icon name="chevron-forward-outline"></ion-icon></ion-button>
               </div>
-              <div class="activity-list">
+              <div class="activity-list" *ngIf="activities.length > 0">
                 <div class="activity-item" *ngFor="let activity of activities">
                   <div class="activity-icon" [class]="activity.type"><ion-icon [name]="activity.icon"></ion-icon></div>
                   <div class="activity-content">
@@ -314,6 +300,9 @@
                     <span class="activity-time"><ion-icon name="time-outline"></ion-icon> {{ activity.time }}</span>
                   </div>
                 </div>
+              </div>
+              <div class="activity-empty" *ngIf="activities.length === 0">
+                <p>Belum ada aktivitas tercatat</p>
               </div>
             </div>
           </div>
@@ -325,7 +314,7 @@
                 <h4 class="card-title">🌱 Tanaman Populer</h4>
                 <ion-button fill="clear" size="small" class="view-all" (click)="goToTanaman()">Lihat Semua <ion-icon name="chevron-forward-outline"></ion-icon></ion-button>
               </div>
-              <div class="plants-grid">
+              <div class="plants-grid" *ngIf="popularPlants.length > 0">
                 <div class="plant-item" *ngFor="let plant of popularPlants">
                   <div class="plant-icon-wrapper" [style.background]="plant.color"><ion-icon name="leaf-outline"></ion-icon></div>
                   <div class="plant-info">
@@ -340,12 +329,14 @@
                   </div>
                 </div>
               </div>
+              <div class="plants-empty" *ngIf="popularPlants.length === 0">
+                <p>Belum ada data panen</p>
+              </div>
             </div>
 
             <div class="tips-card">
               <div class="card-header">
                 <h4 class="card-title">💡 Tips Pertanian</h4>
-                <ion-button fill="clear" size="small" class="view-all">Lihat Semua <ion-icon name="chevron-forward-outline"></ion-icon></ion-button>
               </div>
               <div class="tips-list">
                 <div class="tip-item" *ngFor="let tip of tips">
@@ -359,33 +350,38 @@
             </div>
           </div>
 
-          <!-- STATISTIK KEHADIRAN -->
+          <!-- ===== STATISTIK KEHADIRAN — DIHITUNG DARI DATA ASLI ===== -->
+          <!-- 🔥 FIX: sebelumnya 73%/12%/8%/7% hardcode total, sekarang
+               dihitung dari totalKehadiran & kehadiranHadir/Izin/Sakit/Alpha -->
           <div class="stats-summary-card">
             <div class="stats-summary-header">
-              <h4 class="stats-summary-title">📊 Statistik Kehadiran Bulan Ini</h4>
+              <h4 class="stats-summary-title">📊 Statistik Kehadiran Hari Ini</h4>
               <span class="stats-summary-period">{{ todayDate | date:'MMMM yyyy' }}</span>
             </div>
-            <div class="stats-summary-grid">
+            <div class="stats-summary-grid" *ngIf="totalKehadiran > 0">
               <div class="stats-summary-item">
-                <div class="stats-summary-value" style="color:#2e7d32;">73%</div>
+                <div class="stats-summary-value" style="color:#2e7d32;">{{ ((kehadiranHadir / totalKehadiran) * 100).toFixed(0) }}%</div>
                 <div class="stats-summary-label">Hadir</div>
-                <div class="stats-summary-bar"><div class="stats-summary-fill" style="width:73%;background:#2e7d32;"></div></div>
+                <div class="stats-summary-bar"><div class="stats-summary-fill" [style.width.%]="(kehadiranHadir / totalKehadiran) * 100" style="background:#2e7d32;"></div></div>
               </div>
               <div class="stats-summary-item">
-                <div class="stats-summary-value" style="color:#f57c00;">12%</div>
+                <div class="stats-summary-value" style="color:#f57c00;">{{ ((kehadiranIzin / totalKehadiran) * 100).toFixed(0) }}%</div>
                 <div class="stats-summary-label">Izin</div>
-                <div class="stats-summary-bar"><div class="stats-summary-fill" style="width:12%;background:#f57c00;"></div></div>
+                <div class="stats-summary-bar"><div class="stats-summary-fill" [style.width.%]="(kehadiranIzin / totalKehadiran) * 100" style="background:#f57c00;"></div></div>
               </div>
               <div class="stats-summary-item">
-                <div class="stats-summary-value" style="color:#c62828;">8%</div>
+                <div class="stats-summary-value" style="color:#c62828;">{{ ((kehadiranSakit / totalKehadiran) * 100).toFixed(0) }}%</div>
                 <div class="stats-summary-label">Sakit</div>
-                <div class="stats-summary-bar"><div class="stats-summary-fill" style="width:8%;background:#c62828;"></div></div>
+                <div class="stats-summary-bar"><div class="stats-summary-fill" [style.width.%]="(kehadiranSakit / totalKehadiran) * 100" style="background:#c62828;"></div></div>
               </div>
               <div class="stats-summary-item">
-                <div class="stats-summary-value" style="color:#757575;">7%</div>
+                <div class="stats-summary-value" style="color:#757575;">{{ ((kehadiranAlpha / totalKehadiran) * 100).toFixed(0) }}%</div>
                 <div class="stats-summary-label">Alpha</div>
-                <div class="stats-summary-bar"><div class="stats-summary-fill" style="width:7%;background:#757575;"></div></div>
+                <div class="stats-summary-bar"><div class="stats-summary-fill" [style.width.%]="(kehadiranAlpha / totalKehadiran) * 100" style="background:#757575;"></div></div>
               </div>
+            </div>
+            <div class="stats-summary-empty" *ngIf="totalKehadiran === 0">
+              <p>Belum ada data kehadiran hari ini</p>
             </div>
           </div>
         </div>

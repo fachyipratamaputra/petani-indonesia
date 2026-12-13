@@ -83,7 +83,7 @@
           <label class="filter-label">Tanaman</label>
           <ion-select [(ngModel)]="selectedTanaman" interface="action-sheet" (ionChange)="onFilterChange()">
             <ion-select-option value="semua">Semua</ion-select-option>
-            <ion-select-option *ngFor="let t of tanamanList" [value]="t">{{ t }}</ion-select-option>
+            <ion-select-option *ngFor="let t of tanamanList" [value]="t.id">{{ t.nama }}</ion-select-option>
           </ion-select>
         </div>
       </div>
@@ -109,7 +109,7 @@
               <th class="col-no">No</th>
               <th class="col-tanaman">Tanaman</th>
               <th class="col-tanggal">Tanggal Panen</th>
-              <th class="col-jumlah">Jumlah (Kg)</th>
+              <th class="col-jumlah">Jumlah</th>
               <th class="col-lahan">Lahan</th>
               <th class="col-status">Status</th>
               <th class="col-aksi">Aksi</th>
@@ -123,19 +123,19 @@
                   <div class="panen-icon" [style.background]="item.warna || '#2e7d32'">
                     <ion-icon name="leaf-outline"></ion-icon>
                   </div>
-                  <span class="nama-tanaman">{{ item.tanaman }}</span>
+                  <span class="nama-tanaman">{{ item.nama_tanaman }}</span>
                 </div>
               </td>
-              <td class="col-tanggal">{{ item.tanggal | date:'dd MMM yyyy' }}</td>
-              <td class="col-jumlah"><strong>{{ item.jumlah }}</strong> Kg</td>
-              <td class="col-lahan">{{ item.lahan || 'Lahan A' }}</td>
+              <td class="col-tanggal">{{ item.tanggal_panen | date:'dd MMM yyyy' }}</td>
+              <td class="col-jumlah"><strong>{{ item.jumlah_panen }}</strong> {{ item.satuan || 'Kg' }}</td>
+              <td class="col-lahan">{{ item.nama_lahan || '-' }}</td>
               <td class="col-status">
-                <span class="status-badge" [class.berhasil]="item.status === 'berhasil'" 
-                      [class.proses]="item.status === 'proses'" 
-                      [class.gagal]="item.status === 'gagal'">
-                  <ion-icon [name]="item.status === 'berhasil' ? 'checkmark-circle-outline' : 
-                                    item.status === 'proses' ? 'time-outline' : 'close-circle-outline'"></ion-icon>
-                  {{ item.status === 'berhasil' ? 'Berhasil' : item.status === 'proses' ? 'Proses' : 'Gagal' }}
+                <span class="status-badge" [class.berhasil]="item.kualitas === 'berhasil'" 
+                      [class.proses]="item.kualitas === 'proses'" 
+                      [class.gagal]="item.kualitas === 'gagal'">
+                  <ion-icon [name]="item.kualitas === 'berhasil' ? 'checkmark-circle-outline' : 
+                                    item.kualitas === 'proses' ? 'time-outline' : 'close-circle-outline'"></ion-icon>
+                  {{ item.kualitas === 'berhasil' ? 'Berhasil' : item.kualitas === 'proses' ? 'Proses' : 'Gagal' }}
                 </span>
               </td>
               <td class="col-aksi">
@@ -151,6 +151,11 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- ===== EMPTY STATE ===== -->
+      <div class="empty-state" *ngIf="filteredPanen.length === 0 && !isLoading" style="text-align:center; padding: 32px;">
+        <p style="color:#999;">Belum ada data panen.</p>
       </div>
 
       <!-- ===== TABLE FOOTER ===== -->
@@ -198,12 +203,12 @@
         <div class="form-group">
           <label class="form-label">Nama Tanaman <span class="required">*</span></label>
           <ion-select 
-            [(ngModel)]="formData.tanaman" 
+            [(ngModel)]="formData.id_tanaman" 
             interface="action-sheet"
             class="form-select"
             placeholder="Pilih tanaman"
           >
-            <ion-select-option *ngFor="let t of tanamanList" [value]="t">{{ t }}</ion-select-option>
+            <ion-select-option *ngFor="let t of tanamanList" [value]="t.id">{{ t.nama }}</ion-select-option>
           </ion-select>
         </div>
 
@@ -211,7 +216,7 @@
           <label class="form-label">Tanggal Panen <span class="required">*</span></label>
           <ion-input 
             type="date" 
-            [(ngModel)]="formData.tanggal"
+            [(ngModel)]="formData.tanggal_panen"
             class="form-input"
           ></ion-input>
         </div>
@@ -221,30 +226,28 @@
           <ion-input 
             type="number" 
             placeholder="Masukkan jumlah panen"
-            [(ngModel)]="formData.jumlah"
+            [(ngModel)]="formData.jumlah_panen"
             class="form-input"
             min="0"
           ></ion-input>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Lahan</label>
+          <label class="form-label">Lahan <span class="required">*</span></label>
           <ion-select 
-            [(ngModel)]="formData.lahan" 
+            [(ngModel)]="formData.id_lahan" 
             interface="action-sheet"
             class="form-select"
             placeholder="Pilih lahan"
           >
-            <ion-select-option value="Lahan A">Lahan A</ion-select-option>
-            <ion-select-option value="Lahan B">Lahan B</ion-select-option>
-            <ion-select-option value="Lahan C">Lahan C</ion-select-option>
+            <ion-select-option *ngFor="let l of lahanList" [value]="l.id">{{ l.nama }}</ion-select-option>
           </ion-select>
         </div>
 
         <div class="form-group">
           <label class="form-label">Status <span class="required">*</span></label>
           <ion-select 
-            [(ngModel)]="formData.status" 
+            [(ngModel)]="formData.kualitas" 
             interface="action-sheet"
             class="form-select"
             placeholder="Pilih status"
@@ -256,19 +259,13 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Warna Icon</label>
-          <ion-select 
-            [(ngModel)]="formData.warna" 
-            interface="action-sheet"
-            class="form-select"
-            placeholder="Pilih warna"
-          >
-            <ion-select-option value="#2e7d32">Hijau</ion-select-option>
-            <ion-select-option value="#f57c00">Oranye</ion-select-option>
-            <ion-select-option value="#c62828">Merah</ion-select-option>
-            <ion-select-option value="#0277bd">Biru</ion-select-option>
-            <ion-select-option value="#7b1fa2">Ungu</ion-select-option>
-          </ion-select>
+          <label class="form-label">Keterangan (opsional)</label>
+          <ion-textarea 
+            placeholder="Catatan tambahan"
+            [(ngModel)]="formData.keterangan"
+            class="form-input"
+            rows="3"
+          ></ion-textarea>
         </div>
 
         <div class="modal-actions">
@@ -278,10 +275,10 @@
           <ion-button 
             class="submit-modal-btn" 
             (click)="simpanPanen()"
-            [disabled]="!formData.tanaman || !formData.tanggal || !formData.jumlah || !formData.status"
+            [disabled]="!formData.id_tanaman || !formData.tanggal_panen || !formData.jumlah_panen || !formData.id_lahan || isLoadingModal"
           >
             <ion-icon name="save-outline" slot="start"></ion-icon>
-            {{ isEditing ? 'Update' : 'Simpan' }}
+            {{ isLoadingModal ? 'Menyimpan...' : (isEditing ? 'Update' : 'Simpan') }}
           </ion-button>
         </div>
       </div>

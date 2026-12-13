@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ApiService } from '../services/api';
 
 @Component({
   selector: 'app-tanaman',
@@ -15,7 +16,9 @@ export class TanamanPage implements OnInit {
   // ===== DATA =====
   tanaman: any[] = [];
   filteredTanaman: any[] = [];
-  
+  daftarLahan: any[] = []; // 🔥 daftar lahan asli, buat dropdown di modal
+  isLoading: boolean = true;
+
   // ===== STATISTIK =====
   tanamanAktif: number = 0;
   tanamanPanen: number = 0;
@@ -34,41 +37,75 @@ export class TanamanPage implements OnInit {
   // ===== MODAL =====
   isModalOpen: boolean = false;
   isEditing: boolean = false;
+  isSaving: boolean = false;
   formData: any = {
     nama: '',
     varietas: '',
-    lahan: '',
+    lahan_id: '',
     luas: '',
     progress: '',
     status: 'aktif',
     warna: '#2e7d32'
   };
-  editIndex: number = -1;
+  editId: number | null = null;
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private apiService: ApiService
+  ) {}
 
   ngOnInit() {
-    this.initData();
-    this.filterData();
-    this.hitungStatistik();
-    this.calculatePagination();
+    this.loadData();
   }
 
   // ============================================
-  // INIT DATA
+  // 🔥 LOAD DATA DARI BACKEND
   // ============================================
-  initData() {
-    this.tanaman = [
-      { nama: 'Padi', varietas: 'Ciherang', lahan: 'Lahan A', luas: 2, progress: 85, status: 'aktif', warna: '#2e7d32' },
-      { nama: 'Jagung', varietas: 'BISI-2', lahan: 'Lahan B', luas: 1.5, progress: 70, status: 'aktif', warna: '#f57c00' },
-      { nama: 'Cabai', varietas: 'Kriting', lahan: 'Lahan C', luas: 0.8, progress: 95, status: 'panen', warna: '#c62828' },
-      { nama: 'Kedelai', varietas: 'Anjasmoro', lahan: 'Lahan A', luas: 1, progress: 45, status: 'aktif', warna: '#7b1fa2' },
-      { nama: 'Kacang Tanah', varietas: 'Kelinci', lahan: 'Lahan B', luas: 0.5, progress: 100, status: 'selesai', warna: '#0277bd' },
-      { nama: 'Mentimun', varietas: 'Mercedes', lahan: 'Lahan C', luas: 0.3, progress: 60, status: 'aktif', warna: '#2e7d32' },
-      { nama: 'Tomat', varietas: 'Tymoti', lahan: 'Lahan A', luas: 0.4, progress: 80, status: 'panen', warna: '#c62828' },
-      { nama: 'Bayam', varietas: 'Kangaroo', lahan: 'Lahan B', luas: 0.2, progress: 30, status: 'aktif', warna: '#2e7d32' }
-    ];
-    this.filteredTanaman = [...this.tanaman];
+  loadData() {
+    this.isLoading = true;
+
+    this.apiService.getTanaman().subscribe({
+      next: (res: any) => {
+        const data = res?.data || [];
+
+        // Mapping field backend -> field yang dipakai di template
+        this.tanaman = data.map((item: any) => ({
+          id: item.id,
+          nama: item.nama,
+          varietas: item.varietas || '-',
+          lahan_id: item.lahan_id,
+          lahan: item.lahan_nama || 'Belum ada lahan', // 🔥 nama lahan hasil JOIN dari backend
+          luas: parseFloat(item.luas) || 0,
+          progress: parseInt(item.progress) || 0,
+          status: item.status || 'aktif',
+          warna: item.warna || '#2e7d32'
+        }));
+
+        this.filterData();
+        this.hitungStatistik();
+        this.calculatePagination();
+        this.isLoading = false;
+      },
+      error: (err: any) => {
+        console.error('❌ Gagal memuat data tanaman:', err);
+        this.isLoading = false;
+        alert('⚠️ Gagal memuat data tanaman dari server!');
+      }
+    });
+
+    // 🔥 Ambil daftar lahan asli buat dropdown pilih lahan di modal
+    this.apiService.getLahan().subscribe({
+      next: (res: any) => {
+        this.daftarLahan = res?.data || [];
+      },
+      error: (err: any) => {
+        console.error('❌ Gagal memuat daftar lahan:', err);
+      }
+    });
+  }
+
+  refreshData() {
+    this.loadData();
   }
 
   // ============================================
@@ -118,7 +155,7 @@ export class TanamanPage implements OnInit {
   }
 
   getPaginationText(): string {
-    const start = (this.currentPage - 1) * this.rowsPerPage + 1;
+    const start = this.filteredTanaman.length === 0 ? 0 : (this.currentPage - 1) * this.rowsPerPage + 1;
     const end = Math.min(this.currentPage * this.rowsPerPage, this.filteredTanaman.length);
     return `${start} - ${end} of ${this.filteredTanaman.length}`;
   }
@@ -132,23 +169,36 @@ export class TanamanPage implements OnInit {
   // ============================================
   openTambahModal() {
     this.isEditing = false;
-    this.formData = { nama: '', varietas: '', lahan: '', luas: '', progress: '', status: 'aktif', warna: '#2e7d32' };
+    this.editId = null;
+    this.formData = { nama: '', varietas: '', lahan_id: '', luas: '', progress: '', status: 'aktif', warna: '#2e7d32' };
     this.isModalOpen = true;
   }
 
   editTanaman(item: any) {
     this.isEditing = true;
-    this.editIndex = this.tanaman.indexOf(item);
-    this.formData = { ...item };
+    this.editId = item.id;
+    this.formData = {
+      nama: item.nama,
+      varietas: item.varietas === '-' ? '' : item.varietas,
+      lahan_id: item.lahan_id || '',
+      luas: item.luas,
+      progress: item.progress,
+      status: item.status,
+      warna: item.warna
+    };
     this.isModalOpen = true;
   }
 
   closeModal() {
     this.isModalOpen = false;
+    this.isSaving = false;
   }
 
+  // ============================================
+  // 🔥 SIMPAN TANAMAN - beneran ke backend
+  // ============================================
   simpanTanaman() {
-    if (!this.formData.nama || !this.formData.varietas || !this.formData.lahan || !this.formData.luas || !this.formData.progress || !this.formData.status) {
+    if (!this.formData.nama || !this.formData.varietas || !this.formData.lahan_id || !this.formData.luas || this.formData.progress === '' || !this.formData.status) {
       alert('⚠️ Harap isi semua field yang wajib (*)!');
       return;
     }
@@ -159,31 +209,55 @@ export class TanamanPage implements OnInit {
       return;
     }
 
-    if (this.isEditing) {
-      this.tanaman[this.editIndex] = { ...this.formData };
-      alert(`✅ ${this.formData.nama} berhasil diupdate!`);
-    } else {
-      this.tanaman.push({ ...this.formData });
-      alert(`✅ ${this.formData.nama} berhasil ditambahkan!`);
-    }
+    this.isSaving = true;
+    const payload = { ...this.formData };
 
-    this.closeModal();
-    this.filterData();
-    this.hitungStatistik();
-    this.calculatePagination();
+    if (this.isEditing && this.editId !== null) {
+      this.apiService.updateTanaman(this.editId, payload).subscribe({
+        next: () => {
+          alert(`✅ ${this.formData.nama} berhasil diupdate!`);
+          this.isSaving = false;
+          this.closeModal();
+          this.loadData();
+        },
+        error: (err: any) => {
+          console.error('❌ Gagal update tanaman:', err);
+          alert('⚠️ Gagal mengupdate tanaman!');
+          this.isSaving = false;
+        }
+      });
+    } else {
+      this.apiService.createTanaman(payload).subscribe({
+        next: () => {
+          alert(`✅ ${this.formData.nama} berhasil ditambahkan!`);
+          this.isSaving = false;
+          this.closeModal();
+          this.loadData();
+        },
+        error: (err: any) => {
+          console.error('❌ Gagal menambah tanaman:', err);
+          alert('⚠️ Gagal menambahkan tanaman!');
+          this.isSaving = false;
+        }
+      });
+    }
   }
 
   // ============================================
-  // HAPUS TANAMAN
+  // 🔥 HAPUS TANAMAN - beneran ke backend
   // ============================================
   hapusTanaman(item: any) {
     if (confirm(`Apakah Anda yakin ingin menghapus ${item.nama}?`)) {
-      const index = this.tanaman.indexOf(item);
-      if (index !== -1) this.tanaman.splice(index, 1);
-      this.filterData();
-      this.hitungStatistik();
-      this.calculatePagination();
-      alert(`✅ ${item.nama} berhasil dihapus!`);
+      this.apiService.deleteTanaman(item.id).subscribe({
+        next: () => {
+          alert(`✅ ${item.nama} berhasil dihapus!`);
+          this.loadData();
+        },
+        error: (err: any) => {
+          console.error('❌ Gagal menghapus tanaman:', err);
+          alert('⚠️ Gagal menghapus tanaman!');
+        }
+      });
     }
   }
 

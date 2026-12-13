@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ApiService } from '../services/api';
 
 @Component({
   selector: 'app-panen',
@@ -15,8 +16,11 @@ export class PanenPage implements OnInit {
   // ===== DATA =====
   panen: any[] = [];
   filteredPanen: any[] = [];
-  tanamanList: string[] = ['Padi', 'Jagung', 'Cabai', 'Kedelai', 'Kacang Tanah', 'Mentimun', 'Tomat', 'Bayam'];
-  
+  lahanList: any[] = [];
+  tanamanList: any[] = [];
+  isLoading: boolean = false;
+  isLoadingModal: boolean = false;
+
   // ===== STATISTIK =====
   panenBerhasil: number = 0;
   panenProses: number = 0;
@@ -35,75 +39,109 @@ export class PanenPage implements OnInit {
   // ===== MODAL =====
   isModalOpen: boolean = false;
   isEditing: boolean = false;
+  editingId: number | null = null;
   formData: any = {
-    tanaman: '',
-    tanggal: '',
-    jumlah: '',
-    lahan: 'Lahan A',
-    status: 'berhasil',
-    warna: '#2e7d32'
+    id_tanaman: '',
+    tanggal_panen: '',
+    jumlah_panen: '',
+    id_lahan: '',
+    kualitas: 'berhasil',
+    satuan: 'Kg',
+    keterangan: ''
   };
-  editIndex: number = -1;
 
-  constructor(private router: Router) {}
+  // Palet warna buat icon tanaman (frontend saja, backend tidak simpan warna)
+  private warnaPalette = ['#2e7d32', '#f57c00', '#c62828', '#7b1fa2', '#0277bd', '#00838f', '#ad1457', '#5d4037'];
+
+  constructor(
+    private router: Router,
+    private apiService: ApiService
+  ) {}
 
   ngOnInit() {
-    this.initData();
-    this.filterData();
-    this.hitungStatistik();
-    this.calculatePagination();
+    this.loadLahan();
+    this.loadTanaman();
+    this.loadPanen();
   }
 
   // ============================================
-  // INIT DATA
+  // LOAD MASTER DATA (lahan & tanaman, untuk dropdown)
   // ============================================
-  initData() {
-    this.panen = [
-      { tanaman: 'Padi', tanggal: '2026-07-15', jumlah: 500, lahan: 'Lahan A', status: 'berhasil', warna: '#2e7d32' },
-      { tanaman: 'Jagung', tanggal: '2026-07-12', jumlah: 350, lahan: 'Lahan B', status: 'proses', warna: '#f57c00' },
-      { tanaman: 'Cabai', tanggal: '2026-07-10', jumlah: 200, lahan: 'Lahan C', status: 'berhasil', warna: '#c62828' },
-      { tanaman: 'Kedelai', tanggal: '2026-07-08', jumlah: 150, lahan: 'Lahan A', status: 'berhasil', warna: '#7b1fa2' },
-      { tanaman: 'Kacang Tanah', tanggal: '2026-07-05', jumlah: 100, lahan: 'Lahan B', status: 'berhasil', warna: '#0277bd' },
-      { tanaman: 'Mentimun', tanggal: '2026-07-03', jumlah: 80, lahan: 'Lahan C', status: 'proses', warna: '#2e7d32' },
-      { tanaman: 'Tomat', tanggal: '2026-06-28', jumlah: 120, lahan: 'Lahan A', status: 'berhasil', warna: '#c62828' },
-      { tanaman: 'Bayam', tanggal: '2026-06-25', jumlah: 50, lahan: 'Lahan B', status: 'gagal', warna: '#2e7d32' }
-    ];
-    this.filteredPanen = [...this.panen];
+  loadLahan() {
+    this.apiService.getLahan().subscribe({
+      next: (res: any) => {
+        this.lahanList = res.data || [];
+      },
+      error: (err: any) => {
+        console.error('❌ Gagal memuat lahan:', err);
+      }
+    });
+  }
+
+  loadTanaman() {
+    this.apiService.getTanaman().subscribe({
+      next: (res: any) => {
+        this.tanamanList = res.data || [];
+      },
+      error: (err: any) => {
+        console.error('❌ Gagal memuat tanaman:', err);
+      }
+    });
+  }
+
+  // ============================================
+  // LOAD PANEN (dari database)
+  // ============================================
+  loadPanen() {
+    this.isLoading = true;
+    const status = this.selectedStatus !== 'semua' ? this.selectedStatus : undefined;
+    const idTanaman = this.selectedTanaman !== 'semua' ? this.selectedTanaman : undefined;
+
+    this.apiService.getPanen(status, idTanaman).subscribe({
+      next: (res: any) => {
+        const rows = res.data || [];
+        this.panen = rows.map((item: any) => ({
+          ...item,
+          warna: this.getWarna(item.id_tanaman)
+        }));
+        this.filteredPanen = [...this.panen];
+        this.hitungStatistik();
+        this.calculatePagination();
+        this.isLoading = false;
+      },
+      error: (err: any) => {
+        console.error('❌ Gagal memuat panen:', err);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  getWarna(idTanaman: number): string {
+    if (!idTanaman) return this.warnaPalette[0];
+    return this.warnaPalette[idTanaman % this.warnaPalette.length];
   }
 
   // ============================================
   // STATISTIK
   // ============================================
   hitungStatistik() {
-    this.panenBerhasil = this.panen.filter(p => p.status === 'berhasil').length;
-    this.panenProses = this.panen.filter(p => p.status === 'proses').length;
-    this.totalProduksi = this.panen.reduce((sum, p) => sum + p.jumlah, 0);
+    this.panenBerhasil = this.panen.filter(p => p.kualitas === 'berhasil').length;
+    this.panenProses = this.panen.filter(p => p.kualitas === 'proses').length;
+    this.totalProduksi = this.panen.reduce((sum, p) => sum + (Number(p.jumlah_panen) || 0), 0);
   }
 
   // ============================================
-  // FILTER
+  // FILTER (langsung refetch ke backend)
   // ============================================
   toggleFilter() { this.showFilter = !this.showFilter; }
 
   onFilterChange() {
     this.currentPage = 1;
-    this.filterData();
-    this.calculatePagination();
-  }
-
-  filterData() {
-    let data = [...this.panen];
-    if (this.selectedStatus !== 'semua') {
-      data = data.filter(item => item.status === this.selectedStatus);
-    }
-    if (this.selectedTanaman !== 'semua') {
-      data = data.filter(item => item.tanaman === this.selectedTanaman);
-    }
-    this.filteredPanen = data;
+    this.loadPanen();
   }
 
   // ============================================
-  // PAGINATION
+  // PAGINATION (client-side, dari hasil filter backend)
   // ============================================
   calculatePagination() {
     this.totalPages = Math.ceil(this.filteredPanen.length / this.rowsPerPage);
@@ -132,52 +170,99 @@ export class PanenPage implements OnInit {
   // ============================================
   openTambahModal() {
     this.isEditing = false;
-    this.formData = { tanaman: '', tanggal: '', jumlah: '', lahan: 'Lahan A', status: 'berhasil', warna: '#2e7d32' };
+    this.editingId = null;
+    this.formData = {
+      id_tanaman: '',
+      tanggal_panen: '',
+      jumlah_panen: '',
+      id_lahan: '',
+      kualitas: 'berhasil',
+      satuan: 'Kg',
+      keterangan: ''
+    };
     this.isModalOpen = true;
   }
 
   editPanen(item: any) {
     this.isEditing = true;
-    this.editIndex = this.panen.indexOf(item);
-    this.formData = { ...item };
+    this.editingId = item.id;
+    this.formData = {
+      id_tanaman: item.id_tanaman,
+      tanggal_panen: item.tanggal_panen,
+      jumlah_panen: item.jumlah_panen,
+      id_lahan: item.id_lahan,
+      kualitas: item.kualitas,
+      satuan: item.satuan || 'Kg',
+      keterangan: item.keterangan || ''
+    };
     this.isModalOpen = true;
   }
 
   closeModal() {
     this.isModalOpen = false;
+    this.isLoadingModal = false;
   }
 
   simpanPanen() {
-    if (!this.formData.tanaman || !this.formData.tanggal || !this.formData.jumlah || !this.formData.status) {
+    if (!this.formData.id_tanaman || !this.formData.tanggal_panen || !this.formData.jumlah_panen || !this.formData.id_lahan) {
       alert('⚠️ Harap isi semua field yang wajib (*)!');
       return;
     }
 
-    if (this.isEditing) {
-      this.panen[this.editIndex] = { ...this.formData };
-      alert(`✅ Panen ${this.formData.tanaman} berhasil diupdate!`);
-    } else {
-      this.panen.push({ ...this.formData });
-      alert(`✅ Panen ${this.formData.tanaman} berhasil ditambahkan!`);
-    }
+    this.isLoadingModal = true;
 
-    this.closeModal();
-    this.filterData();
-    this.hitungStatistik();
-    this.calculatePagination();
+    if (this.isEditing && this.editingId) {
+      this.apiService.updatePanen(this.editingId, this.formData).subscribe({
+        next: (res: any) => {
+          this.isLoadingModal = false;
+          if (res.status === 'success') {
+            alert('✅ Panen berhasil diupdate!');
+            this.closeModal();
+            this.loadPanen();
+          }
+        },
+        error: (err: any) => {
+          this.isLoadingModal = false;
+          console.error('❌ Error:', err);
+          alert('⚠️ Gagal mengupdate panen!');
+        }
+      });
+    } else {
+      this.apiService.createPanen(this.formData).subscribe({
+        next: (res: any) => {
+          this.isLoadingModal = false;
+          if (res.status === 'success') {
+            alert('✅ Panen berhasil ditambahkan!');
+            this.closeModal();
+            this.loadPanen();
+          }
+        },
+        error: (err: any) => {
+          this.isLoadingModal = false;
+          console.error('❌ Error:', err);
+          alert('⚠️ Gagal menambahkan panen!');
+        }
+      });
+    }
   }
 
   // ============================================
   // HAPUS PANEN
   // ============================================
   hapusPanen(item: any) {
-    if (confirm(`Apakah Anda yakin ingin menghapus panen ${item.tanaman}?`)) {
-      const index = this.panen.indexOf(item);
-      if (index !== -1) this.panen.splice(index, 1);
-      this.filterData();
-      this.hitungStatistik();
-      this.calculatePagination();
-      alert(`✅ Panen ${item.tanaman} berhasil dihapus!`);
+    if (confirm(`Apakah Anda yakin ingin menghapus panen "${item.nama_tanaman}"?`)) {
+      this.apiService.deletePanen(item.id).subscribe({
+        next: (res: any) => {
+          if (res.status === 'success') {
+            alert('✅ Panen berhasil dihapus!');
+            this.loadPanen();
+          }
+        },
+        error: (err: any) => {
+          console.error('❌ Error:', err);
+          alert('⚠️ Gagal menghapus panen!');
+        }
+      });
     }
   }
 

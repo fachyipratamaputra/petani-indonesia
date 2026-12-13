@@ -81,6 +81,10 @@ export class PembayaranPage implements OnInit {
     this.loadData();
   }
 
+  ionViewWillEnter() {
+    this.loadData();
+  }
+
   // ============================================
   // LOAD DATA
   // ============================================
@@ -176,11 +180,6 @@ export class PembayaranPage implements OnInit {
     this.totalProses = this.karyawan.filter((k: any) => k.status === 'proses').length;
     this.totalBerhasil = this.karyawan.filter((k: any) => k.status === 'berhasil').length;
 
-    // 🔥 FIX: bungkus k.gaji dengan Number(). Kolom `gaji` di MySQL bertipe
-    // DECIMAL, dan driver mysql2 mengembalikannya sebagai STRING, bukan number.
-    // Tanpa Number(), operator + di reduce() melakukan concat teks
-    // ("0" + "0.00" = "00.00"), bukan penjumlahan — itu sebabnya Total Gaji
-    // sebelumnya muncul angka aneh seperti "00.000.000.000.000.000.00".
     const totalGaji = this.karyawan.reduce((sum: number, k: any) => sum + (Number(k.gaji) || 0), 0);
     this.totalGajiBersih = totalGaji;
     this.totalGaji = `Rp ${totalGaji.toLocaleString()}`;
@@ -270,7 +269,8 @@ export class PembayaranPage implements OnInit {
     this.editForm.existingBukti = null;
     this.buktiInput.nativeElement.value = '';
   }
-// ============================================
+
+  // ============================================
   // SIMPAN EDIT REKENING
   // ============================================
   simpanEditRekening() {
@@ -329,7 +329,7 @@ export class PembayaranPage implements OnInit {
   }
 
   // ============================================
-  // KIRIM GAJI
+  // KIRIM GAJI (langkah 1: tandai jadi 'proses')
   // ============================================
   kirimGaji(item: any) {
     if (item.status === 'proses') return;
@@ -339,7 +339,7 @@ export class PembayaranPage implements OnInit {
     this.apiService.kirimGaji(item.id, 'proses').subscribe({
       next: (res: any) => {
         if (res.status === 'success') {
-          alert('✅ Gaji sedang diproses!');
+          alert('✅ Gaji sedang diproses! Silakan upload bukti transfer untuk menyelesaikan.');
           this.loadData();
         }
       },
@@ -364,7 +364,7 @@ export class PembayaranPage implements OnInit {
       next: (res: any) => {
         this.isLoadingKirimSemua = false;
         if (res.status === 'success') {
-          alert('✅ Semua gaji sedang diproses!');
+          alert('✅ Semua gaji sedang diproses! Jangan lupa upload bukti transfer masing-masing karyawan.');
           this.loadData();
         }
       },
@@ -377,7 +377,7 @@ export class PembayaranPage implements OnInit {
   }
 
   // ============================================
-  // UPLOAD BUKTI (dari tabel)
+  // UPLOAD BUKTI (dari tabel, langkah 2)
   // ============================================
   uploadBukti(item: any) {
     this.openEditModal(item);

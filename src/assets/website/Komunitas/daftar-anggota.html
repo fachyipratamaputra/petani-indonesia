@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petani Indonesia - Daftar Anggota</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Daftar menjadi anggota Petani Indonesia" />
+    <meta name="keywords" content="daftar, anggota, petani, bergabung, komunitas" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/images/icons/favicon.ico" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../global.css" />
+    <link rel="stylesheet" href="komunitas.css" />
+</head>
+<body>
+
+    <!-- ==========================================
+    TOP BANNER (Seperti Kementerian Pertanian)
+    ========================================== -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="banner-left">
+                <span class="badge"><i class="fas fa-clock"></i> Layanan Aktif</span>
+                <span>Walaupun tiap Jumat WFH, Layanan Informasi Publik tetap <strong style="color: var(--gold);">BUKA!</strong></span>
+            </div>
+            <div class="banner-right">
+                <span class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <a href="https://ppid.pertanian.go.id" target="_blank">ppid.pertanian.go.id</a>
+                </span>
+                <span class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/6285179657867">0851-7965-7867</a>
+                </span>
+                <span class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:layanan-ip@pertanian.go.id">layanan-ip@pertanian.go.id</a>
+                </span>
+                <span class="info-item">
+                    <i class="fas fa-clock"></i>
+                    09.00 - 15.00 WIB
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+    NAVBAR
+    ========================================== -->
+    <nav class="navbar-main navbar navbar-expand-lg" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../dokumentasi/foto/logo petani.png" alt="Logo" />
+                Petani<span>Indonesia</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Tentang%20kami/index.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Programs/index.html">Program</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Berita/index.html">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Komunitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Partners/index.html">Mitra</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../Kontak/index.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a href="daftar-anggota.html" class="btn-nav-join">
+                            <i class="fas fa-user-plus"></i> Gabung
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+    PAGE HEADER
+    ========================================== -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="../index.html">Beranda</a></li>
+                            <li class="breadcrumb-item"><a href="index.html">Komunitas</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Daftar Anggota</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">Daftar <span>Anggota</span></h1>
+                    <p class="page-subtitle">
+                        Isi formulir di bawah ini untuk bergabung menjadi anggota
+                        komunitas Petani Indonesia. Nikmati berbagai manfaat dan program
+                        yang kami sediakan.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-end" data-aos="fade-left">
+                    <div class="header-stats">
+                        <div class="hs-item">
+                            <span class="hs-number">1.200+</span>
+                            <span class="hs-label">Anggota</span>
+                        </div>
+                        <div class="hs-item">
+                            <span class="hs-number">50+</span>
+                            <span class="hs-label">Desa</span>
+                        </div>
+                        <div class="hs-item">
+                            <span class="hs-number">10+</span>
+                            <span class="hs-label">Program</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    FORM PENDAFTARAN
+    ========================================== -->
+    <section class="register-section section-padding">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Kolom Kiri: Manfaat -->
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="register-benefits">
+                        <h3><i class="fas fa-gift"></i> Manfaat Bergabung</h3>
+                        <p>Dengan menjadi anggota Petani Indonesia, Anda akan mendapatkan:</p>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <div>
+                                <h5>Akses Program Pelatihan</h5>
+                                <p>Ikuti pelatihan budidaya, manajemen, dan pemasaran</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-comments"></i></div>
+                            <div>
+                                <h5>Forum Diskusi</h5>
+                                <p>Bertukar pengalaman dengan sesama petani</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-store"></i></div>
+                            <div>
+                                <h5>Pasar Tani</h5>
+                                <p>Akses pasar yang adil dan transparan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-newspaper"></i></div>
+                            <div>
+                                <h5>Informasi Terkini</h5>
+                                <p>Dapatkan berita dan info pertanian terbaru</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
+                            <div>
+                                <h5>Jaringan & Kemitraan</h5>
+                                <p>Terhubung dengan mitra dan investor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kolom Kanan: Form -->
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="register-form-wrapper">
+                        <h4 class="form-title"><i class="fas fa-pen-alt"></i> Formulir Pendaftaran</h4>
+                        <p class="form-subtitle">Isi data diri Anda dengan lengkap dan benar</p>
+                        
+                        <form id="registerForm" class="register-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="fullName" placeholder="Nama lengkap" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email" placeholder="Email aktif" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nomor WhatsApp <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="08xxxxxxxxxx" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Usia</label>
+                                    <input type="number" class="form-control" id="age" placeholder="Usia" />
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Alamat <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="address" placeholder="Alamat lengkap" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Desa/Kelurahan</label>
+                                    <input type="text" class="form-control" id="village" placeholder="Desa" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Kabupaten/Kota</label>
+                                    <input type="text" class="form-control" id="city" placeholder="Kabupaten" />
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Komoditas Unggulan</label>
+                                    <select class="form-select" id="commodity">
+                                        <option value="">Pilih komoditas</option>
+                                        <option value="padi">Padi</option>
+                                        <option value="jagung">Jagung</option>
+                                        <option value="kedelai">Kedelai</option>
+                                        <option value="cabai">Cabai</option>
+                                        <option value="bawang">Bawang</option>
+                                        <option value="sayuran">Sayuran</option>
+                                        <option value="buah">Buah-buahan</option>
+                                        <option value="perkebunan">Perkebunan</option>
+                                        <option value="ternak">Peternakan</option>
+                                        <option value="perikanan">Perikanan</option>
+                                        <option value="lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Motivasi Bergabung</label>
+                                    <textarea class="form-control" id="motivation" rows="3" placeholder="Ceritakan mengapa Anda ingin bergabung dengan komunitas Petani Indonesia..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+                                        <label class="form-check-label" for="agreeTerms">
+                                            Saya menyetujui <a href="#" class="text-primary">syarat dan ketentuan</a> yang berlaku serta bersedia menerima informasi dari Petani Indonesia
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-submit">
+                                        <i class="fas fa-paper-plane"></i> Daftar Sekarang
+                                    </button>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <p class="text-muted" style="font-size: 0.8rem;">
+                                        <i class="fas fa-lock"></i> Data Anda aman dan tidak akan disebarluaskan
+                                    </p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    TESTIMONI ANGGOTA
+    ========================================== -->
+    <section class="member-testimoni section-padding" style="background: var(--gray-100);">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <span class="text-uppercase text-primary fw-bold" style="font-size: 0.8rem; letter-spacing: 1px;">
+                    <i class="fas fa-quote-right me-1"></i> Testimoni
+                </span>
+                <h2 class="section-title">Apa Kata <span>Anggota Kami</span></h2>
+                <p class="section-subtitle">Cerita dari para petani yang telah bergabung</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p>"Sejak bergabung, hasil panen saya meningkat karena mendapat akses ke pelatihan dan pupuk berkualitas."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/author1/100/100" alt="User" />
+                            <div>
+                                <div class="ta-name">Pak Slamet</div>
+                                <div class="ta-role">Petani Padi, Sukamakmur</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p>"Komunitas ini membuka wawasan saya tentang pertanian modern dan berkelanjutan."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/author2/100/100" alt="User" />
+                            <div>
+                                <div class="ta-name">Ibu Siti</div>
+                                <div class="ta-role">Petani Sayuran, Mekarjaya</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p>"Saya bisa memasarkan hasil panen dengan harga lebih baik melalui program Pasar Tani."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/author3/100/100" alt="User" />
+                            <div>
+                                <div class="ta-name">Pak Budi</div>
+                                <div class="ta-role">Petani Jagung, Sumbermulyo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    CTA SECTION
+    ========================================== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Siap Menjadi Bagian dari Perubahan?</h2>
+            <p data-aos="fade-up" data-aos-delay="100">
+                Daftar sekarang dan bersama-sama kita wujudkan pertanian yang maju,
+                mandiri, dan berkelanjutan untuk kesejahteraan petani Indonesia.
+            </p>
+            <a href="#registerForm" class="btn btn-accent" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-arrow-down"></i> Isi Formulir Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    FOOTER
+    ========================================== -->
+    <footer class="footer-main">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">Petani<span>Indonesia</span></div>
+                    <p style="margin-top: 12px; font-size: 0.9rem; color: rgba(255,255,255,0.6);">
+                        Komunitas petani untuk kedaulatan pangan dan kesejahteraan petani Indonesia.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Tentang</h5>
+                    <ul>
+                        <li><a href="../Tentang%20kami/index.html">Sejarah</a></li>
+                        <li><a href="../Tentang%20kami/index.html">Visi & Misi</a></li>
+                        <li><a href="../Tentang%20kami/index.html">Struktur</a></li>
+                        <li><a href="../Tentang%20kami/index.html">Tim Kami</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Program</h5>
+                    <ul>
+                        <li><a href="../Programs/index.html">Pelatihan</a></li>
+                        <li><a href="../Programs/index.html">Pasar Tani</a></li>
+                        <li><a href="../Programs/index.html">Pupuk & Benih</a></li>
+                        <li><a href="../Programs/index.html">Petani Muda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Lainnya</h5>
+                    <ul>
+                        <li><a href="../Berita/index.html">Berita</a></li>
+                        <li><a href="../Berita/index.html">Galeri</a></li>
+                        <li><a href="index.html">Komunitas</a></li>
+                        <li><a href="../Partners/index.html">Mitra</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Kontak</h5>
+                    <ul>
+                        <li><a href="../Kontak/index.html">Hubungi Kami</a></li>
+                        <li><a href="../Kontak/index.html">FAQ</a></li>
+                        <li><a href="../Kontak/index.html">Alamat</a></li>
+                    </ul>
+                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 8px;">
+                        <i class="fas fa-phone"></i> (021) 1234-5678
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Petani Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+    SCRIPTS
+    ========================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="../main.js"></script>
+    <script>
+        // ==========================================
+        // AOS INIT
+        // ==========================================
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // ==========================================
+        // NAVBAR SCROLL
+        // ==========================================
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ==========================================
+        // REGISTER FORM
+        // ==========================================
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.btn-submit');
+            const originalText = submitBtn.innerHTML;
+            
+            // Validasi sederhana
+            const name = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const address = document.getElementById('address');
+            const agree = document.getElementById('agreeTerms');
+            
+            let valid = true;
+            [name, email, phone, address].forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = 'red';
+                    valid = false;
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+            
+            if (!agree.checked) {
+                agree.closest('.form-check').style.border = '1px solid red';
+                agree.closest('.form-check').style.borderRadius = '4px';
+                valid = false;
+            } else {
+                agree.closest('.form-check').style.border = 'none';
+            }
+            
+            if (!valid) {
+                alert('⚠️ Harap isi semua field yang wajib diisi dan setujui syarat & ketentuan!');
+                return;
+            }
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Pendaftaran Berhasil!';
+                submitBtn.style.background = 'var(--primary-light)';
+                submitBtn.style.borderColor = 'var(--primary-light)';
+                
+                setTimeout(() => {
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.style.borderColor = '';
+                    submitBtn.disabled = false;
+                    
+                    alert('🎉 Selamat! Pendaftaran berhasil. Tim kami akan menghubungi Anda dalam 1x24 jam.');
+                }, 3000);
+            }, 2000);
+        });
+
+        console.log('🌾 Halaman Daftar Anggota - Petani Indonesia');
+    </script>
+
+</body>
+</html>
